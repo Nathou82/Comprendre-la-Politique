@@ -1481,7 +1481,7 @@
    "name": "Comprendre la politique : gauche, droite et idéologies",
    "description": "Gauche, droite, centre : comprenez le spectre politique français, les 15 grandes idéologies (libéralisme, socialisme, gaullisme…) et la place de chaque parti.",
    "inLanguage": "fr-FR",
-   "dateModified": "2026-12-13",
+   "dateModified": "2026-12-14",
    "breadcrumb": {
     "@id": "https://comprendrelapolitique.fr/comprendre-la-politique.html#breadcrumb"
    },
@@ -1514,7 +1514,7 @@
    "@type": "ItemList",
    "@id": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideologies",
    "name": "Les grandes idéologies politiques françaises",
-   "numberOfItems": 15,
+   "numberOfItems": 21,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -1590,6 +1590,36 @@
      "@type": "ListItem",
      "position": 15,
      "name": "Syndicalisme révolutionnaire"
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "name": "Républicanisme"
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "name": "Féminisme"
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "name": "Altermondialisme"
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "name": "Technocratisme"
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "name": "Bonapartisme"
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "name": "Humanisme"
     }
    ]
   }
@@ -1602,6 +1632,386 @@
 @media(max-width:640px){html{overflow-x:hidden}}
 @media(max-width:340px){.nav-logo{font-size:.8rem}.nav-actions{gap:.25rem}}
 </style>
+<style id="cp-boussole">
+/* === Boussole politique (carte à deux axes) — ajout du 2026-12-14 === */
+/* Préfixe : .cp-*. Aucune règle existante n'est modifiée. */
+
+#boussole-politique{background:var(--bg)}
+#boussole-politique .section-subtitle{max-width:760px}
+
+/* ---------- mise en page générale ---------- */
+.cp-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.6rem;align-items:start}
+.cp-board{margin:0;min-width:0}
+.cp-frame{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:.9rem .9rem .8rem}
+
+/* ---------- le plan ---------- */
+.cp-plot{position:relative;aspect-ratio:20/16.4;border:1px solid var(--border);border-radius:12px;background:#fff;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.cp-q{position:absolute;width:50%;height:50%;z-index:0}
+.cp-q-tl{left:0;top:0;background:rgba(200,57,43,.075);border-top-left-radius:11px}
+.cp-q-tr{right:0;top:0;background:rgba(37,99,168,.08);border-top-right-radius:11px}
+.cp-q-bl{left:0;bottom:0;background:rgba(26,157,138,.085);border-bottom-left-radius:11px}
+.cp-q-br{right:0;bottom:0;background:rgba(212,168,67,.13);border-bottom-right-radius:11px}
+.cp-qn{position:absolute;max-width:calc(100% - 24px);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+.cp-qn small{display:block;margin-top:.12rem;font-size:.62rem;font-weight:500;letter-spacing:0;text-transform:none;opacity:.85}
+.cp-q-tl .cp-qn{left:12px;top:10px;color:#a52a1d}
+.cp-q-tr .cp-qn{right:12px;top:10px;text-align:right;color:#1a4f8a}
+.cp-q-bl .cp-qn{left:12px;bottom:10px;color:#0f6b5b}
+.cp-q-br .cp-qn{right:12px;bottom:10px;text-align:right;color:#7a5c0e}
+
+/* repères verticaux : mêmes 7 bandes que la règle sous la carte */
+.cp-grid{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/7 - 1px),rgba(13,27,42,.07) calc(100%/7 - 1px),rgba(13,27,42,.07) calc(100%/7))}
+.cp-axis{position:absolute;z-index:2;background:rgba(13,27,42,.4);pointer-events:none}
+.cp-axis-x{left:0;right:0;top:50%;height:2px;margin-top:-1px}
+.cp-axis-y{top:0;bottom:0;left:50%;width:2px;margin-left:-1px}
+
+/* étiquettes des axes */
+.cp-pill{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem;border-radius:999px;background:var(--navy);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;white-space:nowrap;box-shadow:0 3px 10px rgba(13,27,42,.28);pointer-events:none}
+.cp-pill small{display:block;margin-top:.1rem;font-size:.6rem;font-weight:500;letter-spacing:.01em;text-transform:none;opacity:.88}
+.cp-pill i{flex:none;display:block;width:0;height:0;border:5px solid transparent}
+.cp-pill-t{top:8px;left:50%;transform:translateX(-50%)}
+.cp-pill-b{bottom:8px;left:50%;transform:translateX(-50%)}
+.cp-pill-l{left:8px;top:50%;transform:translateY(-50%);background:var(--accent)}
+.cp-pill-r{right:8px;top:50%;transform:translateY(-50%);background:var(--blue)}
+.cp-pill-t i{border-top-width:0;border-bottom:7px solid #fff}
+.cp-pill-b i{border-bottom-width:0;border-top:7px solid #fff}
+.cp-pill-l i{border-left-width:0;border-right:7px solid #fff}
+.cp-pill-r i{border-right-width:0;border-left:7px solid #fff}
+
+/* repères d'orientation (traits vers les axes) */
+.cp-guides{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.cp-board.has-sel .cp-guides{opacity:1}
+.cp-guides line{stroke:var(--navy);stroke-width:1.6;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;opacity:.55}
+
+/* ---------- pastilles ---------- */
+.cp-dot{position:absolute;z-index:4;width:0;height:0;color:var(--navy);text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
+.cp-pin{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#fff;border:3px solid var(--c,#0d1b2a);color:var(--navy);font-size:.66rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 1px rgba(13,27,42,.22),0 2px 6px rgba(13,27,42,.22);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
+.cp-pin::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.cp-lab{position:absolute;width:max-content;max-width:var(--w,7.5rem);padding:.2rem .48rem;border-radius:7px;background:rgba(255,255,255,.93);border:1px solid rgba(13,27,42,.14);
+  box-shadow:0 1px 4px rgba(13,27,42,.1);color:var(--navy);font-size:.72rem;font-weight:700;line-height:1.2;pointer-events:none;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.cp-nw{white-space:nowrap}
+.cp-s-r .cp-lab{left:18px;top:0;transform:translateY(-50%)}
+.cp-s-l .cp-lab{right:18px;top:0;transform:translateY(-50%);text-align:right}
+.cp-s-t .cp-lab{bottom:18px;left:0;transform:translateX(-50%);text-align:center}
+.cp-s-b .cp-lab{top:18px;left:0;transform:translateX(-50%);text-align:center}
+
+.cp-board .cp-dot:hover,.cp-board .cp-dot:focus-visible,.cp-board .cp-dot.is-on{z-index:8}
+.cp-board .cp-dot:hover .cp-pin,.cp-board .cp-dot:focus-visible .cp-pin,.cp-board .cp-dot.is-on .cp-pin{transform:scale(1.22);box-shadow:0 0 0 3px var(--c,#0d1b2a),0 4px 12px rgba(13,27,42,.32)}
+.cp-board .cp-dot:hover .cp-lab,.cp-board .cp-dot:focus-visible .cp-lab,.cp-board .cp-dot.is-on .cp-lab{background:var(--navy);border-color:var(--navy);color:#fff}
+.cp-board .cp-dot:focus-visible .cp-pin{outline:3px solid var(--blue2);outline-offset:3px}
+.cp-board.has-lock .cp-dot:not(.is-on):not(:hover):not(:focus-visible){opacity:.4}
+
+/* souverainisme : deux points reliés */
+.cp-sov{left:0;width:100%}
+.cp-sov .cp-pin{left:auto;top:-12px;margin-left:-12px}
+.cp-sov .cp-lab{left:var(--mid);top:auto;bottom:18px;transform:translateX(-50%);text-align:center}
+.cp-sov-line{position:absolute;top:-1px;height:0;border-top:2px dashed rgba(13,27,42,.45);pointer-events:none}
+.cp-sov:hover .cp-sov-line,.cp-sov.is-on .cp-sov-line{border-top-color:var(--navy)}
+.cp-sov .cp-pin-b{margin-left:-12px}
+
+/* animation d'entrée (uniquement si JS actif) */
+.cp-board.cp-js:not(.cp-in) .cp-pin,.cp-board.cp-js:not(.cp-in) .cp-lab,.cp-board.cp-js:not(.cp-in) .cp-sov-line{opacity:0}
+.cp-board.cp-in .cp-pin{animation:cpPop .5s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:var(--d,0ms)}
+.cp-board.cp-in .cp-lab,.cp-board.cp-in .cp-sov-line{animation:cpFade .5s ease backwards;animation-delay:calc(var(--d,0ms) + 140ms)}
+@keyframes cpPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes cpFade{from{opacity:0}to{opacity:1}}
+
+/* ---------- règle gauche-droite sous la carte ---------- */
+.cp-ruler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:.6rem}
+.cp-r{padding:.38rem .12rem .45rem;border-top:4px solid var(--c);background:#f3f5f8;background:color-mix(in srgb,var(--c) 8%,#fff);
+  text-align:center;font-size:.64rem;font-weight:700;line-height:1.15;color:var(--navy);transition:background-color .16s ease,box-shadow .16s ease}
+.cp-r:first-child{border-bottom-left-radius:8px}
+.cp-r:last-child{border-bottom-right-radius:8px}
+.cp-r.on{background:#e9edf3;background:color-mix(in srgb,var(--c) 24%,#fff);box-shadow:inset 0 -3px 0 var(--c)}
+.cp-cap{margin-top:.65rem;font-size:.74rem;line-height:1.5;color:var(--text3);text-align:center}
+.cp-cap b{color:var(--text2);font-weight:700}
+
+/* ---------- panneau d'information ---------- */
+.cp-panel{position:sticky;top:92px;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:16px;box-shadow:var(--shadow);padding:1.25rem 1.3rem 1.2rem;min-height:340px;transition:border-top-color .2s ease}
+.cp-panel.has-c{border-top-color:var(--pc,var(--gold))}
+.cp-kicker{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:.5rem}
+.cp-panel h3{font-size:1.18rem;line-height:1.25;margin-bottom:.7rem}
+.cp-howto{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin:0 0 .9rem}
+.cp-howto li{display:flex;gap:.65rem;font-size:.84rem;line-height:1.55;color:var(--text2)}
+.cp-howto li b{color:var(--text)}
+.cp-ico{flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:var(--blue)}
+.cp-warn{font-size:.78rem;line-height:1.55;color:var(--text2);background:var(--bg2);border-left:3px solid var(--gold);border-radius:6px;padding:.65rem .75rem}
+.cp-chip{display:inline-block;margin-bottom:.55rem;padding:.2rem .65rem;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1e2a38;background:#eef1f5;border:1px solid #d3dbe6}
+@supports(color:color-mix(in srgb,red 50%,blue)){.cp-chip{color:color-mix(in srgb,var(--c,#0d1b2a) 62%,#000);background:color-mix(in srgb,var(--c,#0d1b2a) 13%,#fff);border-color:color-mix(in srgb,var(--c,#0d1b2a) 38%,#fff)}}
+.cp-pname{display:flex;align-items:center;gap:.6rem}
+.cp-pnum{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid var(--c,#0d1b2a);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:800;color:var(--navy);box-shadow:0 0 0 1px rgba(13,27,42,.2)}
+.cp-meter-row{margin:.15rem 0 .85rem}
+.cp-meter-head{display:flex;flex-direction:column;gap:.1rem;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text3)}
+.cp-meter-head b{font-size:.9rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text)}
+.cp-meter{position:relative;height:8px;margin:.5rem 0 .3rem;border-radius:99px}
+.cp-meter-x{background:linear-gradient(90deg,#6d0000 0%,#c0392b 18%,#e74c3c 34%,#1abc9c 50%,#3498db 66%,#1a4f8a 82%,#0a0f18 100%)}
+.cp-meter-y{background:linear-gradient(90deg,#1f9d8a,#d9e0e8 50%,#0d1b2a)}
+.cp-meter i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--navy);box-shadow:0 1px 5px rgba(13,27,42,.35)}
+.cp-meter-ends{display:flex;justify-content:space-between;font-size:.62rem;color:var(--text3);font-weight:600}
+.cp-pess{font-size:.86rem;line-height:1.65;color:var(--text2);margin:.35rem 0 .9rem}
+.cp-open{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .95rem;border-radius:999px;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;text-decoration:none;transition:background-color .16s ease,transform .16s ease}
+.cp-open:hover{background:var(--blue);transform:translateY(-1px)}
+.cp-open::after{content:"";width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.cp-open:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+
+/* ---------- les quatre quarts ---------- */
+.cp-quads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.cp-quad{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--qc);border-radius:12px;padding:1.05rem 1.1rem 1.1rem;box-shadow:var(--shadow)}
+.cp-quad h3{font-size:1.02rem;margin-bottom:.15rem}
+.cp-quad .cp-qd{font-size:.8rem;line-height:1.45;color:var(--text3);margin-bottom:.65rem}
+.cp-quad ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem}
+.cp-quad li a{display:inline-block;padding:.22rem .6rem;border-radius:999px;background:var(--bg2);color:var(--text);font-size:.74rem;font-weight:600;text-decoration:none;transition:background-color .16s ease,color .16s ease}
+.cp-quad li a:hover{background:var(--qc);color:#fff}
+.cp-quad p.cp-qe{font-size:.8rem;line-height:1.55;color:var(--text2);margin:.1rem 0 .7rem}
+
+/* ---------- tableau de lecture ---------- */
+.cp-tablewrap{margin-top:1.6rem;overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.cp-table{width:100%;min-width:560px;border-collapse:collapse;font-size:.84rem}
+.cp-table caption{padding:.9rem 1.1rem .6rem;text-align:left;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--text)}
+.cp-table th{padding:.55rem 1.1rem;text-align:left;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cp-table td{padding:.6rem 1.1rem;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.cp-table tbody tr:last-child td{border-bottom:0}
+.cp-table tbody tr:hover td,.cp-table tbody tr.is-on td{background:#f7f9fc}
+.cp-table td:first-child{width:2.6rem;font-weight:800;color:var(--navy)}
+.cp-table td a{font-weight:700;color:var(--blue);text-decoration:underline;text-decoration-color:rgba(26,79,138,.3);text-underline-offset:3px}
+.cp-table td a:hover{text-decoration-color:var(--blue)}
+.cp-sw{display:inline-block;width:10px;height:10px;margin-right:.45rem;border-radius:50%;background:var(--c);vertical-align:-1px;box-shadow:0 0 0 1px rgba(13,27,42,.18)}
+
+/* ---------- notes de lecture ---------- */
+.cp-notes{margin-top:1.6rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.cp-note{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem}
+.cp-note h3{font-size:.98rem;margin-bottom:.35rem}
+.cp-note p{font-size:.84rem;line-height:1.65}
+
+/* surbrillance d'une fiche ouverte depuis la carte */
+@keyframes cpFlash{0%{box-shadow:0 0 0 0 rgba(212,168,67,.9)}35%{box-shadow:0 0 0 6px rgba(212,168,67,.55)}100%{box-shadow:0 0 0 0 rgba(212,168,67,0)}}
+.ideo-card.cp-flash{animation:cpFlash 1.8s ease-out 1}
+
+/* ===================== adaptatif ===================== */
+@media(max-width:1100px){
+  .cp-layout{grid-template-columns:minmax(0,1fr)}
+  .cp-panel{position:static;min-height:0}
+  .cp-quads{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cp-notes{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .cp-lab{font-size:.66rem;padding:.16rem .4rem}
+  .cp-pill{font-size:.62rem;padding:.26rem .62rem}
+}
+@media(max-width:860px){
+  .cp-qn small{display:none}
+}
+@media(max-width:719px){
+  .cp-frame{padding:.55rem .5rem .6rem;border-radius:14px}
+  .cp-plot{aspect-ratio:1/1.04}
+  .cp-lab{display:none}
+  .cp-pin{left:-11px;top:-11px;width:22px;height:22px;border-width:2.5px;font-size:.6rem}
+  .cp-sov .cp-pin,.cp-sov .cp-pin-b{margin-left:-11px;top:-11px}
+  .cp-pin::after{inset:-7px}
+  .cp-qn{max-width:46%;font-size:.52rem;letter-spacing:.03em;line-height:1.2}
+  .cp-q-tl .cp-qn,.cp-q-bl .cp-qn{left:9px}
+  .cp-q-tr .cp-qn,.cp-q-br .cp-qn{right:9px}
+  .cp-q-tl .cp-qn,.cp-q-tr .cp-qn{top:8px}
+  .cp-q-bl .cp-qn,.cp-q-br .cp-qn{bottom:7px}
+  .cp-qn small{display:none}
+  .cp-pill{padding:.22rem .5rem;font-size:.56rem;gap:.3rem}
+  .cp-pill small{display:none}
+  .cp-pill i{border-width:4px}
+  .cp-pill-t{top:6px}
+  .cp-pill-b{bottom:6px}
+  .cp-pill-l,.cp-pill-r{writing-mode:vertical-rl;padding:.55rem .26rem}
+  .cp-pill-l{left:4px;transform:translateY(-50%) rotate(180deg)}
+  .cp-pill-r{right:4px}
+  .cp-pill-l i,.cp-pill-r i{display:none}
+  .cp-r{font-size:.58rem;padding:.34rem .05rem .4rem}
+  .cp-quads{grid-template-columns:minmax(0,1fr)}
+  .cp-table{min-width:0;font-size:.74rem}
+  .cp-table caption{padding:.8rem .8rem .5rem;font-size:.98rem}
+  .cp-table th{padding:.5rem .4rem;font-size:.56rem;letter-spacing:.04em}
+  .cp-table td{padding:.5rem .4rem;line-height:1.35}
+  .cp-table th:first-child,.cp-table td:first-child{width:1.9rem;padding-left:.8rem;padding-right:.1rem}
+  .cp-table th:last-child,.cp-table td:last-child{padding-right:.8rem}
+  .cp-sw{width:8px;height:8px;margin-right:.3rem}
+}
+@media(max-width:380px){
+  .cp-pin{left:-10px;top:-10px;width:20px;height:20px;font-size:.56rem}
+  .cp-sov .cp-pin,.cp-sov .cp-pin-b{margin-left:-10px;top:-10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cp-board *,.cp-board *::before,.cp-board *::after,.cp-panel{animation:none !important;transition:none !important}
+  .cp-board.cp-js:not(.cp-in) .cp-pin,.cp-board.cp-js:not(.cp-in) .cp-lab,.cp-board.cp-js:not(.cp-in) .cp-sov-line{opacity:1}
+  .ideo-card.cp-flash{animation:none;box-shadow:0 0 0 4px rgba(212,168,67,.6)}
+}
+@media print{
+  .cp-board .cp-pin,.cp-board .cp-lab,.cp-board .cp-sov-line{opacity:1 !important;animation:none !important}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ItemList",
+   "@id": "https://comprendrelapolitique.fr/comprendre-la-politique.html#carte-des-courants",
+   "name": "Carte des 21 courants politiques : position sur l’axe gauche-droite et l’axe autorité-libertés",
+   "description": "Positions indicatives des 21 grands courants politiques sur une boussole politique à deux axes.",
+   "itemListOrder": "https://schema.org/ItemListUnordered",
+   "numberOfItems": 21,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Conservatisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-conservatisme",
+     "description": "Conservatisme : droite ; plutôt attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Libéralisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-liberalisme",
+     "description": "Libéralisme : centre-droite ; plutôt attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Socialisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-socialisme",
+     "description": "Socialisme : gauche ; équilibre autorité / libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Communisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-communisme",
+     "description": "Communisme : extrême gauche ; très attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "Radicalisme de gauche",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-radicalisme",
+     "description": "Radicalisme de gauche : gauche ; équilibre autorité / libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "Écologisme politique",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-ecologisme",
+     "description": "Écologisme politique : centre-gauche ; plutôt attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "Nationalisme & populisme de droite",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-nationalism",
+     "description": "Nationalisme & populisme de droite : extrême droite ; très attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "name": "Anarchisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-anarchisme",
+     "description": "Anarchisme : extrême gauche ; très attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "name": "Gaullisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-gaullisme",
+     "description": "Gaullisme : centre-droite ; plutôt attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "name": "Réformisme social-démocrate",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-reformisme",
+     "description": "Réformisme social-démocrate : centre-gauche ; équilibre autorité / libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "name": "Fédéralisme européen",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-federalisme",
+     "description": "Fédéralisme européen : centre ; plutôt attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "name": "Souverainisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-souverainisme",
+     "description": "Souverainisme : à gauche comme à droite ; plutôt attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "name": "Monarchisme constitutionnel",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-monarchisme",
+     "description": "Monarchisme constitutionnel : droite ; équilibre autorité / libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "name": "Libertarianisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-libertarianisme",
+     "description": "Libertarianisme : droite ; très attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "name": "Syndicalisme révolutionnaire",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-syndicalisme",
+     "description": "Syndicalisme révolutionnaire : gauche ; plutôt attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "name": "Républicanisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-republicanisme",
+     "description": "Républicanisme : centre ; équilibre autorité / libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "name": "Féminisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-feminisme",
+     "description": "Féminisme : gauche ; plutôt attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "name": "Altermondialisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-altermondialisme",
+     "description": "Altermondialisme : gauche ; plutôt attaché aux libertés."
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "name": "Technocratisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-technocratisme",
+     "description": "Technocratisme : centre ; plutôt attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "name": "Bonapartisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-bonapartisme",
+     "description": "Bonapartisme : droite ; très attaché à l’autorité."
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "name": "Humanisme",
+     "url": "https://comprendrelapolitique.fr/comprendre-la-politique.html#ideo-humanisme",
+     "description": "Humanisme : centre ; très attaché aux libertés."
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -2075,9 +2485,362 @@
         </div>
         <div class="quote-block">La grève générale, c'est la révolution.<span class="quote-author">- Auguste Blanqui, adapté par Sorel</span></div>
       </div>
+    </div>
+    <div class="ideo-card" id="ideo-republicanisme" data-ideo="republicanisme">
+      <div class="ideo-header" style="cursor:pointer">
+        <div class="ideo-icon" style="background:#eafaf1;color:#1e8449"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div class="ideo-title-wrap">
+          <div class="ideo-tag" style="color:#1e8449">Tradition républicaine</div>
+          <h3>Républicanisme</h3>
+        </div>
+        <div class="ideo-chevron">?</div>
+      </div>
+      <div class="ideo-body">
+        <div class="ideo-def" style="border-color:#1e8449">Le républicanisme fait de la chose publique l'affaire de tous : des citoyens libres et égaux devant la loi, une souveraineté qui appartient au peuple, la laïcité et l'école publique. L'intérêt général prime sur les appartenances particulières.</div>
+        <div class="ideo-section-title">Historique</div>
+        <p>Hérité de la République romaine, de Rousseau et de 1789, il s'impose avec la IIIe République (Gambetta, Jules Ferry : école gratuite, laïque et obligatoire en 1881-1882), puis avec la loi de séparation des Églises et de l'État (1905). Aujourd'hui, la plupart des partis se réclament de l'idéal républicain, avec des lectures parfois très différentes.</p>
+        <div class="ideo-section-title">Penseurs &amp; figures</div>
+        <div class="thinkers"><span class="thinker">Jean-Jacques Rousseau</span><span class="thinker">Condorcet</span><span class="thinker">Léon Gambetta</span><span class="thinker">Jules Ferry</span><span class="thinker">Ferdinand Buisson</span></div>
+        <div class="ideo-section-title">Incarnations</div>
+        <div class="examples">
+          <div class="example-item"><span class="ex-flag" style="font-size:.9rem">FR</span><span>Parti radical de gauche (PRG), Les Républicains (LR) ; la référence républicaine est revendiquée par la plupart des partis, de gauche comme de droite</span></div>
+          <div class="example-item"><span class="ex-flag">🌍</span><span>États-Unis (république des Pères fondateurs), Italie (Parti républicain italien, héritier de Mazzini)</span></div>
+        </div>
+        <div class="quote-block">La France est une République indivisible, laïque, démocratique et sociale.<span class="quote-author">- Constitution de 1958, article 1er</span></div>
+      </div>
+    </div>
+    <div class="ideo-card" id="ideo-feminisme" data-ideo="feminisme">
+      <div class="ideo-header" style="cursor:pointer">
+        <div class="ideo-icon" style="background:#f5eef8;color:#8e44ad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="9" y1="19" x2="15" y2="19"/></svg></div>
+        <div class="ideo-title-wrap">
+          <div class="ideo-tag" style="color:#8e44ad">Mouvement d'émancipation</div>
+          <h3>Féminisme</h3>
+        </div>
+        <div class="ideo-chevron">?</div>
+      </div>
+      <div class="ideo-body">
+        <div class="ideo-def" style="border-color:#8e44ad">Le féminisme vise l'égalité réelle entre les femmes et les hommes (droits civiques, travail, éducation, maîtrise de leur corps) et la fin des discriminations et des violences sexistes. C'est un mouvement pluriel : libéral, socialiste, radical, universaliste ou intersectionnel.</div>
+        <div class="ideo-section-title">Historique</div>
+        <p>Structuré dès la Révolution (Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne, 1791), puis porté par les suffragistes et par le MLF des années 1970. En France : droit de vote des femmes (1944), contraception (loi Neuwirth, 1967), IVG (loi Veil, 1975), parité en politique (2000), liberté de recourir à l'IVG inscrite dans la Constitution (2024). Les courants s'opposent parfois sur les priorités et sur les moyens.</p>
+        <div class="ideo-section-title">Penseurs &amp; figures</div>
+        <div class="thinkers"><span class="thinker">Olympe de Gouges</span><span class="thinker">Simone de Beauvoir</span><span class="thinker">Hubertine Auclert</span><span class="thinker">Gisèle Halimi</span><span class="thinker">Simone Veil</span></div>
+        <div class="ideo-section-title">Incarnations</div>
+        <div class="examples">
+          <div class="example-item"><span class="ex-flag" style="font-size:.9rem">FR</span><span>Planning familial, Osez le féminisme !, NousToutes, Fondation des femmes : des associations plus que des partis</span></div>
+          <div class="example-item"><span class="ex-flag">🌍</span><span>Suffragistes britanniques (Emmeline Pankhurst), #MeToo (États-Unis, 2017) ; la Nouvelle-Zélande est le premier pays à accorder le droit de vote aux femmes (1893)</span></div>
+        </div>
+        <div class="quote-block">On ne naît pas femme : on le devient.<span class="quote-author">- Simone de Beauvoir, Le Deuxième Sexe (1949)</span></div>
+      </div>
+    </div>
+    <div class="ideo-card" id="ideo-altermondialisme" data-ideo="altermondialisme">
+      <div class="ideo-header" style="cursor:pointer">
+        <div class="ideo-icon" style="background:#fdecea;color:#c0392b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="ideo-title-wrap">
+          <div class="ideo-tag" style="color:#c0392b">Gauche et mouvements sociaux</div>
+          <h3>Altermondialisme</h3>
+        </div>
+        <div class="ideo-chevron">?</div>
+      </div>
+      <div class="ideo-body">
+        <div class="ideo-def" style="border-color:#c0392b">L'altermondialisme ne rejette pas la mondialisation mais en conteste la forme néolibérale. Il défend une autre mondialisation : justice sociale et fiscale, régulation de la finance, protection des biens communs et de l'environnement, démocratie participative.</div>
+        <div class="ideo-section-title">Historique</div>
+        <p>Né dans les années 1990 (soulèvement zapatiste de 1994, manifestations de Seattle contre l'OMC en 1999). En France : ATTAC (1998), qui réclame une taxation des transactions financières, et José Bové, de la Confédération paysanne (Millau, 1999). Le Forum social mondial de Porto Alegre (2001) fait de « Un autre monde est possible » son slogan.</p>
+        <div class="ideo-section-title">Penseurs &amp; figures</div>
+        <div class="thinkers"><span class="thinker">Susan George</span><span class="thinker">Ignacio Ramonet</span><span class="thinker">José Bové</span><span class="thinker">Bernard Cassen</span><span class="thinker">Naomi Klein</span></div>
+        <div class="ideo-section-title">Incarnations</div>
+        <div class="examples">
+          <div class="example-item"><span class="ex-flag" style="font-size:.9rem">FR</span><span>ATTAC, Confédération paysanne, Les Amis de la Terre ; sensibilité présente à gauche et chez les écologistes</span></div>
+          <div class="example-item"><span class="ex-flag">🌍</span><span>Forum social mondial (Porto Alegre, Dakar, Tunis…), Via Campesina, mouvement Occupy (2011)</span></div>
+        </div>
+        <div class="quote-block">Un autre monde est possible.<span class="quote-author">- Slogan du Forum social mondial, Porto Alegre (2001)</span></div>
+      </div>
+    </div>
+    <div class="ideo-card" id="ideo-technocratisme" data-ideo="technocratisme">
+      <div class="ideo-header" style="cursor:pointer">
+        <div class="ideo-icon" style="background:#eef1f4;color:#566573"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div class="ideo-title-wrap">
+          <div class="ideo-tag" style="color:#566573">Ni gauche ni droite</div>
+          <h3>Technocratisme</h3>
+        </div>
+        <div class="ideo-chevron">?</div>
+      </div>
+      <div class="ideo-body">
+        <div class="ideo-def" style="border-color:#566573">Le technocratisme confie les décisions publiques à des experts (ingénieurs, économistes, hauts fonctionnaires) plutôt qu'aux affrontements partisans. Il met en avant la compétence, l'efficacité et la rationalité, et se veut pragmatique, « ni de gauche ni de droite ».</div>
+        <div class="ideo-section-title">Historique</div>
+        <p>Ses racines remontent à Saint-Simon (début du XIXe siècle), qui voulait confier la société aux savants et aux industriels. En France, il s'incarne après 1945 dans la planification (Commissariat au Plan de Jean Monnet, 1946), l'ENA (1945, remplacée par l'INSP en 2022) et les grands corps de l'État. Ses partisans y voient un gage d'efficacité ; ses critiques, un recul du débat démocratique.</p>
+        <div class="ideo-section-title">Penseurs &amp; figures</div>
+        <div class="thinkers"><span class="thinker">Henri de Saint-Simon</span><span class="thinker">Auguste Comte</span><span class="thinker">Thorstein Veblen</span><span class="thinker">Jean Monnet</span><span class="thinker">Michel Debré</span></div>
+        <div class="ideo-section-title">Incarnations</div>
+        <div class="examples">
+          <div class="example-item"><span class="ex-flag" style="font-size:.9rem">FR</span><span>Grands corps de l'État (Inspection des finances, Conseil d'État), Commissariat au Plan puis France Stratégie : un courant transversal, présent à gauche, au centre et à droite</span></div>
+          <div class="example-item"><span class="ex-flag">🌍</span><span>Gouvernements « techniques » en Italie (Mario Monti en 2011, Mario Draghi en 2021) ; Singapour, souvent citée comme exemple de gouvernance technocratique</span></div>
+        </div>
+        <div class="quote-block">L'âge d'or du genre humain n'est point derrière nous, il est au-devant.<span class="quote-author">- Henri de Saint-Simon</span></div>
+      </div>
+    </div>
+    <div class="ideo-card" id="ideo-bonapartisme" data-ideo="bonapartisme">
+      <div class="ideo-header" style="cursor:pointer">
+        <div class="ideo-icon" style="background:#e8f0fa;color:#1a4f8a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div class="ideo-title-wrap">
+          <div class="ideo-tag" style="color:#1a4f8a">Droite plébiscitaire</div>
+          <h3>Bonapartisme</h3>
+        </div>
+        <div class="ideo-chevron">?</div>
+      </div>
+      <div class="ideo-body">
+        <div class="ideo-def" style="border-color:#1a4f8a">Le bonapartisme repose sur un pouvoir exécutif fort, incarné par un chef qui s'appuie directement sur le peuple (plébiscite, référendum) plutôt que sur les partis et le Parlement. Il allie autorité de l'État, ordre, grandeur nationale et modernisation.</div>
+        <div class="ideo-section-title">Historique</div>
+        <p>Né avec Napoléon Ier (Consulat puis Empire, 1799-1815) : Code civil (1804), préfets, lycées, Banque de France. Repris par Napoléon III (Second Empire, 1852-1870, jusqu'à la défaite de Sedan), qui mêle plébiscites, essor économique et mesures sociales. L'historien René Rémond en fait l'une des « trois droites » françaises, dont le gaullisme serait un héritier.</p>
+        <div class="ideo-section-title">Penseurs &amp; figures</div>
+        <div class="thinkers"><span class="thinker">Napoléon Ier</span><span class="thinker">Napoléon III</span><span class="thinker">Eugène Rouher</span><span class="thinker">Georges Haussmann</span></div>
+        <div class="ideo-section-title">Incarnations</div>
+        <div class="examples">
+          <div class="example-item"><span class="ex-flag" style="font-size:.9rem">FR</span><span>Mouvement bonapartiste de l'« Appel au peuple » (IIIe République) ; aujourd'hui, surtout des associations de mémoire comme le Souvenir napoléonien</span></div>
+          <div class="example-item"><span class="ex-flag">🌍</span><span>Premier Empire : diffusion du Code civil et de l'administration centralisée en Europe ; notion voisine du « césarisme », étudiée par Gramsci</span></div>
+        </div>
+        <div class="quote-block">L'Empire, c'est la paix.<span class="quote-author">- Napoléon III, discours de Bordeaux (1852)</span></div>
+      </div>
+    </div>
+    <div class="ideo-card" id="ideo-humanisme" data-ideo="humanisme">
+      <div class="ideo-header" style="cursor:pointer">
+        <div class="ideo-icon" style="background:#e8f6f3;color:#117a65"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="ideo-title-wrap">
+          <div class="ideo-tag" style="color:#117a65">Tradition philosophique</div>
+          <h3>Humanisme</h3>
+        </div>
+        <div class="ideo-chevron">?</div>
+      </div>
+      <div class="ideo-body">
+        <div class="ideo-def" style="border-color:#117a65">L'humanisme place la dignité de la personne humaine au centre de la réflexion morale et politique. Il défend la raison, l'éducation, la liberté de conscience et les droits de chacun, et refuse de soumettre l'individu à un dogme ou à un pouvoir absolu.</div>
+        <div class="ideo-section-title">Historique</div>
+        <p>Né à la Renaissance (Pic de la Mirandole, Érasme, Rabelais, Montaigne), qui redécouvre les textes antiques et fait de l'éducation l'outil de l'émancipation. Les Lumières puis la Déclaration des droits de l'homme et du citoyen (1789) en font un principe politique ; la Déclaration universelle des droits de l'homme (1948), à laquelle René Cassin a participé, en est l'héritière. Il existe des humanismes laïque, chrétien ou socialiste.</p>
+        <div class="ideo-section-title">Penseurs &amp; figures</div>
+        <div class="thinkers"><span class="thinker">Érasme</span><span class="thinker">Montaigne</span><span class="thinker">Pic de la Mirandole</span><span class="thinker">Victor Hugo</span><span class="thinker">René Cassin</span></div>
+        <div class="ideo-section-title">Incarnations</div>
+        <div class="examples">
+          <div class="example-item"><span class="ex-flag" style="font-size:.9rem">FR</span><span>Ligue des droits de l'Homme, Ligue de l'enseignement, Amnesty International France ; une référence partagée par des courants de tous bords</span></div>
+          <div class="example-item"><span class="ex-flag">🌍</span><span>ONU (Déclaration universelle des droits de l'homme, 1948), Cour européenne des droits de l'homme (Strasbourg), Humanists International</span></div>
+        </div>
+        <div class="quote-block">Je suis homme, et rien de ce qui est humain ne m'est étranger.<span class="quote-author">- Térence, L'Héautontimorouménos (163 av. J.-C.)</span></div>
+      </div>
     </div></div>
   </div>
 </section>
+
+<section id="boussole-politique" aria-labelledby="cp-title">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Carte à deux axes</div>
+      <h2 class="section-title" id="cp-title">La boussole politique : les 21 courants sur deux axes</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Gauche et droite ne disent pas tout : deux courants du même camp peuvent s’opposer sur l’autorité et les libertés. Cette carte croise deux axes : de la gauche à la droite (horizontal) et de l’autoritarisme (en haut) au libéralisme (en bas), c’est-à-dire les libertés individuelles. Survolez ou touchez une pastille pour la décrire.</p>
+    </div>
+    <div class="cp-layout">
+      <figure class="cp-board" id="cpBoard">
+        <div class="cp-frame">
+          <div class="cp-plot" role="group" aria-label="Carte à deux axes. Axe horizontal : de la gauche à la droite. Axe vertical : de l’autoritarisme en haut au libéralisme en bas. Les 21 courants politiques sont représentés par des pastilles numérotées ; leurs positions sont aussi données dans le tableau qui suit.">
+            <div class="cp-q cp-q-tl"><span class="cp-qn">Gauche autoritaire<small>égalité par l’action forte de l’État</small></span></div>
+            <div class="cp-q cp-q-tr"><span class="cp-qn">Droite autoritaire<small>ordre, tradition et autorité</small></span></div>
+            <div class="cp-q cp-q-bl"><span class="cp-qn">Gauche libertaire<small>égalité et libertés individuelles</small></span></div>
+            <div class="cp-q cp-q-br"><span class="cp-qn">Droite libérale<small>marché et libertés individuelles</small></span></div>
+            <div class="cp-grid"></div><div class="cp-axis cp-axis-x"></div><div class="cp-axis cp-axis-y"></div>
+            <span class="cp-pill cp-pill-t"><i></i><span>Autoritarisme<small>autorité de l’État, ordre</small></span></span>
+            <span class="cp-pill cp-pill-b"><i></i><span>Libéralisme<small>libertés individuelles</small></span></span>
+            <span class="cp-pill cp-pill-l"><i></i><span>Gauche</span></span>
+            <span class="cp-pill cp-pill-r"><span>Droite</span><i></i></span>
+            <svg class="cp-guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/></svg>
+            <a class="cp-dot cp-s-l" href="#ideo-conservatisme" data-cp="conservatisme" aria-label="Conservatisme : droite, plutôt attaché à l’autorité" style="left:78%;top:28%;--c:#1a4f8a;--d:0ms;--w:7.5rem"><span class="cp-pin">1</span><span class="cp-lab">Conservatisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-liberalisme" data-cp="liberalisme" aria-label="Libéralisme : centre-droite, plutôt attaché aux libertés" style="left:58%;top:78%;--c:#3498db;--d:55ms;--w:7.5rem"><span class="cp-pin">2</span><span class="cp-lab">Libéralisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-socialisme" data-cp="socialisme" aria-label="Socialisme : gauche, équilibre autorité / libertés" style="left:27%;top:47%;--c:#c0392b;--d:110ms;--w:7.5rem"><span class="cp-pin">3</span><span class="cp-lab">Socialisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-communisme" data-cp="communisme" aria-label="Communisme : extrême gauche, très attaché à l’autorité" style="left:8%;top:20%;--c:#6d0000;--d:165ms;--w:7.5rem"><span class="cp-pin">4</span><span class="cp-lab">Communisme</span></a>
+            <a class="cp-dot cp-s-b" href="#ideo-radicalisme" data-cp="radicalisme" aria-label="Radicalisme de gauche : gauche, équilibre autorité / libertés" style="left:18%;top:55%;--c:#c0392b;--d:220ms;--w:6.2rem"><span class="cp-pin">5</span><span class="cp-lab">Radicalisme de gauche</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-ecologisme" data-cp="ecologisme" aria-label="Écologisme politique : centre-gauche, plutôt attaché aux libertés" style="left:33%;top:72%;--c:#e74c3c;--d:275ms;--w:5.4rem"><span class="cp-pin">6</span><span class="cp-lab">Écologisme politique</span></a>
+            <a class="cp-dot cp-s-t" href="#ideo-nationalism" data-cp="nationalism" aria-label="Nationalisme &amp; populisme de droite : extrême droite, très attaché à l’autorité" style="left:88%;top:17%;--c:#0a0f18;--d:330ms;--w:8.4rem"><span class="cp-pin">7</span><span class="cp-lab">Nationalisme &amp; populisme de droite</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-anarchisme" data-cp="anarchisme" aria-label="Anarchisme : extrême gauche, très attaché aux libertés" style="left:7%;top:86%;--c:#6d0000;--d:385ms;--w:7.5rem"><span class="cp-pin">8</span><span class="cp-lab">Anarchisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-gaullisme" data-cp="gaullisme" aria-label="Gaullisme : centre-droite, plutôt attaché à l’autorité" style="left:64%;top:21%;--c:#3498db;--d:440ms;--w:7.5rem"><span class="cp-pin">9</span><span class="cp-lab">Gaullisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-reformisme" data-cp="reformisme" aria-label="Réformisme social-démocrate : centre-gauche, équilibre autorité / libertés" style="left:37%;top:59%;--c:#e74c3c;--d:495ms;--w:7.8rem"><span class="cp-pin">10</span><span class="cp-lab">Réformisme <span class="cp-nw">social-démocrate</span></span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-federalisme" data-cp="federalisme" aria-label="Fédéralisme européen : centre, plutôt attaché aux libertés" style="left:52%;top:68%;--c:#1abc9c;--d:550ms;--w:7rem"><span class="cp-pin">11</span><span class="cp-lab">Fédéralisme européen</span></a>
+            <a class="cp-dot cp-sov cp-s-t" href="#ideo-souverainisme" data-cp="souverainisme" aria-label="Souverainisme : à gauche comme à droite, plutôt attaché à l’autorité" style="top:36%;--d:605ms;--w:9rem;--mid:48%;--c:#0d1b2a"><span class="cp-sov-line" style="left:23%;width:50%"></span><span class="cp-pin cp-pin-a" style="left:23%;--c:#c0392b">12</span><span class="cp-pin cp-pin-b" style="left:73%;--c:#1a4f8a">12</span><span class="cp-lab">Souverainisme</span></a>
+            <a class="cp-dot cp-s-l" href="#ideo-monarchisme" data-cp="monarchisme" aria-label="Monarchisme constitutionnel : droite, équilibre autorité / libertés" style="left:82.5%;top:45%;--c:#1a4f8a;--d:660ms;--w:6.6rem"><span class="cp-pin">13</span><span class="cp-lab">Monarchisme constitutionnel</span></a>
+            <a class="cp-dot cp-s-l" href="#ideo-libertarianisme" data-cp="libertarianisme" aria-label="Libertarianisme : droite, très attaché aux libertés" style="left:83%;top:86%;--c:#1a4f8a;--d:715ms;--w:7.5rem"><span class="cp-pin">14</span><span class="cp-lab">Libertarianisme</span></a>
+            <a class="cp-dot cp-s-b" href="#ideo-syndicalisme" data-cp="syndicalisme" aria-label="Syndicalisme révolutionnaire : gauche, plutôt attaché aux libertés" style="left:15%;top:73%;--c:#c0392b;--d:770ms;--w:6.8rem"><span class="cp-pin">15</span><span class="cp-lab">Syndicalisme révolutionnaire</span></a>
+            <a class="cp-dot cp-s-t" href="#ideo-republicanisme" data-cp="republicanisme" aria-label="Républicanisme : centre, équilibre autorité / libertés" style="left:46%;top:46%;--c:#1abc9c;--d:825ms;--w:7.5rem"><span class="cp-pin">16</span><span class="cp-lab">Républicanisme</span></a>
+            <a class="cp-dot cp-s-b" href="#ideo-feminisme" data-cp="feminisme" aria-label="Féminisme : gauche, plutôt attaché aux libertés" style="left:24.5%;top:68%;--c:#c0392b;--d:880ms;--w:6rem"><span class="cp-pin">17</span><span class="cp-lab">Féminisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-altermondialisme" data-cp="altermondialisme" aria-label="Altermondialisme : gauche, plutôt attaché aux libertés" style="left:26.5%;top:79.5%;--c:#c0392b;--d:935ms;--w:8.4rem"><span class="cp-pin">18</span><span class="cp-lab">Altermondialisme</span></a>
+            <a class="cp-dot cp-s-l" href="#ideo-technocratisme" data-cp="technocratisme" aria-label="Technocratisme : centre, plutôt attaché à l’autorité" style="left:50%;top:24%;--c:#1abc9c;--d:990ms;--w:7.5rem"><span class="cp-pin">19</span><span class="cp-lab">Technocratisme</span></a>
+            <a class="cp-dot cp-s-l" href="#ideo-bonapartisme" data-cp="bonapartisme" aria-label="Bonapartisme : droite, très attaché à l’autorité" style="left:72.5%;top:15%;--c:#1a4f8a;--d:1045ms;--w:7.5rem"><span class="cp-pin">20</span><span class="cp-lab">Bonapartisme</span></a>
+            <a class="cp-dot cp-s-r" href="#ideo-humanisme" data-cp="humanisme" aria-label="Humanisme : centre, très attaché aux libertés" style="left:49%;top:84%;--c:#1abc9c;--d:1100ms;--w:7.5rem"><span class="cp-pin">21</span><span class="cp-lab">Humanisme</span></a>
+          </div>
+          <div class="cp-ruler" aria-hidden="true"><span class="cp-r" style="--c:#6d0000">Extrême gauche</span><span class="cp-r" style="--c:#c0392b">Gauche</span><span class="cp-r" style="--c:#e74c3c">Centre-gauche</span><span class="cp-r" style="--c:#1abc9c">Centre</span><span class="cp-r" style="--c:#3498db">Centre-droite</span><span class="cp-r" style="--c:#1a4f8a">Droite</span><span class="cp-r" style="--c:#0a0f18">Extrême droite</span></div>
+        </div>
+        <figcaption class="cp-cap"><b>Lecture :</b> la couleur d’une pastille reprend le repère gauche-droite de la règle ci-dessus ; son numéro renvoie au tableau plus bas. Positions indicatives, à visée pédagogique : ce sont des courants de pensée, pas des partis.</figcaption>
+      </figure>
+      <aside class="cp-panel" id="cpPanel" aria-live="polite" aria-atomic="true" aria-label="Détail du courant sélectionné">
+        <div class="cp-p-def">
+          <div class="cp-kicker">Comment lire la carte</div>
+          <h3>Survolez ou touchez une pastille</h3>
+          <ul class="cp-howto">
+            <li><span class="cp-ico" aria-hidden="true">↔</span><span><b>Gauche ↔ droite</b> : l’axe du spectre politique, avec les mêmes sept repères que plus haut sur la page.</span></li>
+            <li><span class="cp-ico" aria-hidden="true">↕</span><span><b>Haut ↔ bas</b> : l’autorité de l’État et l’ordre en haut, les libertés individuelles en bas.</span></li>
+            <li><span class="cp-ico" aria-hidden="true">●</span><span><b>Pastille</b> : un courant ; sa couleur donne son repère gauche-droite. Cliquez pour la fixer, puis lisez sa fiche.</span></li>
+          </ul>
+          <p class="cp-warn">« Libéralisme », en bas de la carte, désigne l’attachement aux libertés individuelles (droits, pluralisme). Ce n’est pas le libéralisme économique (libre marché), plutôt situé à droite sur l’axe horizontal.</p>
+        </div>
+        <div class="cp-p-sel" hidden></div>
+      </aside>
+    </div>
+    <div class="cp-quads">
+      <article class="cp-quad" style="--qc:#c8392b"><h3>Gauche autoritaire</h3><p class="cp-qd">Égalité par l’action forte de l’État</p><p class="cp-qe">Combine un objectif d’égalité économique et une forte autorité de l’État pour l’atteindre.</p><ul><li><a href="#ideo-communisme">Communisme</a></li></ul></article>
+      <article class="cp-quad" style="--qc:#2563a8"><h3>Droite autoritaire</h3><p class="cp-qd">Ordre, tradition et autorité</p><p class="cp-qe">Associe l’ordre, la tradition ou l’identité nationale à une autorité forte de l’État.</p><ul><li><a href="#ideo-conservatisme">Conservatisme</a></li><li><a href="#ideo-nationalism">Nationalisme &amp; populisme de droite</a></li><li><a href="#ideo-gaullisme">Gaullisme</a></li><li><a href="#ideo-bonapartisme">Bonapartisme</a></li></ul></article>
+      <article class="cp-quad" style="--qc:#1f9d8a"><h3>Gauche libertaire</h3><p class="cp-qd">Égalité et libertés individuelles</p><p class="cp-qe">Associe l’égalité sociale au refus de la contrainte : libertés, autogestion, démocratie locale.</p><ul><li><a href="#ideo-ecologisme">Écologisme politique</a></li><li><a href="#ideo-anarchisme">Anarchisme</a></li><li><a href="#ideo-syndicalisme">Syndicalisme révolutionnaire</a></li><li><a href="#ideo-feminisme">Féminisme</a></li><li><a href="#ideo-altermondialisme">Altermondialisme</a></li></ul></article>
+      <article class="cp-quad" style="--qc:#d4a843"><h3>Droite libérale</h3><p class="cp-qd">Marché et libertés individuelles</p><p class="cp-qe">Associe la liberté économique (marché) aux libertés individuelles, avec un État limité.</p><ul><li><a href="#ideo-liberalisme">Libéralisme</a></li><li><a href="#ideo-libertarianisme">Libertarianisme</a></li></ul></article>
+    </div>
+    <p class="cp-others">Les courants restants se situent près d’un des axes, donc en position intermédiaire sur l’une des deux dimensions : <a href="#ideo-socialisme">Socialisme</a>, <a href="#ideo-radicalisme">Radicalisme de gauche</a>, <a href="#ideo-reformisme">Réformisme social-démocrate</a>, <a href="#ideo-federalisme">Fédéralisme européen</a>, <a href="#ideo-souverainisme">Souverainisme</a>, <a href="#ideo-monarchisme">Monarchisme constitutionnel</a>, <a href="#ideo-republicanisme">Républicanisme</a>, <a href="#ideo-technocratisme">Technocratisme</a>, <a href="#ideo-humanisme">Humanisme</a>.</p>
+    <div class="cp-tablewrap">
+      <table class="cp-table" id="cpTable">
+        <caption>Position indicative des 21 courants sur la carte</caption>
+        <thead><tr><th scope="col">N°</th><th scope="col">Courant</th><th scope="col">Gauche – droite</th><th scope="col">Autorité – libertés</th></tr></thead>
+        <tbody>
+          <tr data-cp="conservatisme"><td>1</td><td><a href="#ideo-conservatisme">Conservatisme</a></td><td><i class="cp-sw" style="--c:#1a4f8a"></i>Droite</td><td>Plutôt attaché à l’autorité</td></tr>
+          <tr data-cp="liberalisme"><td>2</td><td><a href="#ideo-liberalisme">Libéralisme</a></td><td><i class="cp-sw" style="--c:#3498db"></i>Centre-droite</td><td>Plutôt attaché aux libertés</td></tr>
+          <tr data-cp="socialisme"><td>3</td><td><a href="#ideo-socialisme">Socialisme</a></td><td><i class="cp-sw" style="--c:#c0392b"></i>Gauche</td><td>Équilibre autorité / libertés</td></tr>
+          <tr data-cp="communisme"><td>4</td><td><a href="#ideo-communisme">Communisme</a></td><td><i class="cp-sw" style="--c:#6d0000"></i>Extrême gauche</td><td>Très attaché à l’autorité</td></tr>
+          <tr data-cp="radicalisme"><td>5</td><td><a href="#ideo-radicalisme">Radicalisme de gauche</a></td><td><i class="cp-sw" style="--c:#c0392b"></i>Gauche</td><td>Équilibre autorité / libertés</td></tr>
+          <tr data-cp="ecologisme"><td>6</td><td><a href="#ideo-ecologisme">Écologisme politique</a></td><td><i class="cp-sw" style="--c:#e74c3c"></i>Centre-gauche</td><td>Plutôt attaché aux libertés</td></tr>
+          <tr data-cp="nationalism"><td>7</td><td><a href="#ideo-nationalism">Nationalisme &amp; populisme de droite</a></td><td><i class="cp-sw" style="--c:#0a0f18"></i>Extrême droite</td><td>Très attaché à l’autorité</td></tr>
+          <tr data-cp="anarchisme"><td>8</td><td><a href="#ideo-anarchisme">Anarchisme</a></td><td><i class="cp-sw" style="--c:#6d0000"></i>Extrême gauche</td><td>Très attaché aux libertés</td></tr>
+          <tr data-cp="gaullisme"><td>9</td><td><a href="#ideo-gaullisme">Gaullisme</a></td><td><i class="cp-sw" style="--c:#3498db"></i>Centre-droite</td><td>Plutôt attaché à l’autorité</td></tr>
+          <tr data-cp="reformisme"><td>10</td><td><a href="#ideo-reformisme">Réformisme social-démocrate</a></td><td><i class="cp-sw" style="--c:#e74c3c"></i>Centre-gauche</td><td>Équilibre autorité / libertés</td></tr>
+          <tr data-cp="federalisme"><td>11</td><td><a href="#ideo-federalisme">Fédéralisme européen</a></td><td><i class="cp-sw" style="--c:#1abc9c"></i>Centre</td><td>Plutôt attaché aux libertés</td></tr>
+          <tr data-cp="souverainisme"><td>12</td><td><a href="#ideo-souverainisme">Souverainisme</a></td><td><i class="cp-sw" style="--c:#0d1b2a"></i>À gauche comme à droite</td><td>Plutôt attaché à l’autorité</td></tr>
+          <tr data-cp="monarchisme"><td>13</td><td><a href="#ideo-monarchisme">Monarchisme constitutionnel</a></td><td><i class="cp-sw" style="--c:#1a4f8a"></i>Droite</td><td>Équilibre autorité / libertés</td></tr>
+          <tr data-cp="libertarianisme"><td>14</td><td><a href="#ideo-libertarianisme">Libertarianisme</a></td><td><i class="cp-sw" style="--c:#1a4f8a"></i>Droite</td><td>Très attaché aux libertés</td></tr>
+          <tr data-cp="syndicalisme"><td>15</td><td><a href="#ideo-syndicalisme">Syndicalisme révolutionnaire</a></td><td><i class="cp-sw" style="--c:#c0392b"></i>Gauche</td><td>Plutôt attaché aux libertés</td></tr>
+          <tr data-cp="republicanisme"><td>16</td><td><a href="#ideo-republicanisme">Républicanisme</a></td><td><i class="cp-sw" style="--c:#1abc9c"></i>Centre</td><td>Équilibre autorité / libertés</td></tr>
+          <tr data-cp="feminisme"><td>17</td><td><a href="#ideo-feminisme">Féminisme</a></td><td><i class="cp-sw" style="--c:#c0392b"></i>Gauche</td><td>Plutôt attaché aux libertés</td></tr>
+          <tr data-cp="altermondialisme"><td>18</td><td><a href="#ideo-altermondialisme">Altermondialisme</a></td><td><i class="cp-sw" style="--c:#c0392b"></i>Gauche</td><td>Plutôt attaché aux libertés</td></tr>
+          <tr data-cp="technocratisme"><td>19</td><td><a href="#ideo-technocratisme">Technocratisme</a></td><td><i class="cp-sw" style="--c:#1abc9c"></i>Centre</td><td>Plutôt attaché à l’autorité</td></tr>
+          <tr data-cp="bonapartisme"><td>20</td><td><a href="#ideo-bonapartisme">Bonapartisme</a></td><td><i class="cp-sw" style="--c:#1a4f8a"></i>Droite</td><td>Très attaché à l’autorité</td></tr>
+          <tr data-cp="humanisme"><td>21</td><td><a href="#ideo-humanisme">Humanisme</a></td><td><i class="cp-sw" style="--c:#1abc9c"></i>Centre</td><td>Très attaché aux libertés</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cp-notes">
+      <div class="cp-note"><h3>Deux axes indépendants</h3><p>L’axe horizontal oppose la gauche et la droite ; l’axe vertical oppose l’autorité de l’État (en haut) aux libertés individuelles (en bas). On peut donc être de gauche et attaché aux libertés, ou de droite et favorable à une autorité forte : toutes les combinaisons existent.</p></div>
+      <div class="cp-note"><h3>Des repères, pas une mesure</h3><p>Les positions sont indicatives : elles résument des courants de pensée, qui comptent chacun des variantes, et non des partis ou des personnes. Les historiens et les politistes ne les placent pas tous au même endroit.</p></div>
+      <div class="cp-note"><h3>Un courant, deux positions</h3><p>Le souverainisme existe à gauche comme à droite : il est représenté par deux points reliés par un trait en pointillés. Même logique pour les autres étiquettes à cheval entre deux camps.</p></div>
+    </div>
+  </div>
+</section>
+<script>
+/* Boussole politique (carte à deux axes) — enrichissement progressif ; le contenu fonctionne sans JavaScript. */
+(function(){
+'use strict';
+var D=[{"s":"conservatisme","n":1,"name":"Conservatisme","tag":"Droite","tc":"#1a4f8a","c":"#1a4f8a","xw":"Droite","yw":"Plutôt attaché à l’autorité","ess":"Défend les traditions, les institutions établies et une évolution prudente de la société ; valorise l’ordre, la famille et la nation.","pts":[[78.0,28.0]],"my":72.0,"bx":[5]},{"s":"liberalisme","n":2,"name":"Libéralisme","tag":"Centre","tc":"#1e8449","c":"#3498db","xw":"Centre-droite","yw":"Plutôt attaché aux libertés","ess":"Place la liberté individuelle au centre : libertés civiles et politiques, et, selon les courants, liberté économique et libre marché.","pts":[[58.0,78.0]],"my":22.0,"bx":[4]},{"s":"socialisme","n":3,"name":"Socialisme","tag":"Gauche","tc":"#c0392b","c":"#c0392b","xw":"Gauche","yw":"Équilibre autorité / libertés","ess":"Veut réduire les inégalités par la redistribution, la protection sociale et l’intervention de l’État, dans un cadre démocratique.","pts":[[27.0,47.0]],"my":53.0,"bx":[1]},{"s":"communisme","n":4,"name":"Communisme","tag":"Extrême gauche","tc":"#8e1c1c","c":"#6d0000","xw":"Extrême gauche","yw":"Très attaché à l’autorité","ess":"Vise l’abolition de la propriété privée des moyens de production et une société sans classes ; les régimes qui s’en sont réclamés ont concentré le pouvoir.","pts":[[8.0,20.0]],"my":80.0,"bx":[0]},{"s":"radicalisme","n":5,"name":"Radicalisme de gauche","tag":"Gauche radicale","tc":"#e74c3c","c":"#c0392b","xw":"Gauche","yw":"Équilibre autorité / libertés","ess":"Veut rompre avec le capitalisme et refonder les institutions, avec une forte place donnée à la souveraineté populaire directe.","pts":[[18.0,55.0]],"my":45.0,"bx":[1]},{"s":"ecologisme","n":6,"name":"Écologisme politique","tag":"Centre-gauche","tc":"#1e8449","c":"#e74c3c","xw":"Centre-gauche","yw":"Plutôt attaché aux libertés","ess":"Place les limites planétaires au cœur du projet politique et remet en cause le modèle de croissance ; souvent associé aux libertés et à la démocratie locale.","pts":[[33.0,72.0]],"my":28.0,"bx":[2]},{"s":"nationalism","n":7,"name":"Nationalisme & populisme de droite","tag":"Extrême droite","tc":"#8e1c1c","c":"#0a0f18","xw":"Extrême droite","yw":"Très attaché à l’autorité","ess":"Place la nation au premier rang, oppose « le peuple » aux « élites » et met l’accent sur l’identité nationale et le contrôle de l’immigration.","pts":[[88.0,17.0]],"my":83.0,"bx":[6]},{"s":"anarchisme","n":8,"name":"Anarchisme","tag":"Extrême gauche","tc":"#8e1c1c","c":"#6d0000","xw":"Extrême gauche","yw":"Très attaché aux libertés","ess":"Refuse toute autorité imposée et tout État ; prône l’organisation libre et volontaire, sans hiérarchie.","pts":[[7.0,86.0]],"my":14.0,"bx":[0]},{"s":"gaullisme","n":9,"name":"Gaullisme","tag":"Droite républicaine","tc":"#1a4f8a","c":"#3498db","xw":"Centre-droite","yw":"Plutôt attaché à l’autorité","ess":"Grandeur et indépendance nationales, État fort et légitimité populaire directe ; se veut parfois au-dessus du clivage gauche-droite.","pts":[[64.0,21.0]],"my":79.0,"bx":[4]},{"s":"reformisme","n":10,"name":"Réformisme social-démocrate","tag":"Centre-gauche","tc":"#e74c3c","c":"#e74c3c","xw":"Centre-gauche","yw":"Équilibre autorité / libertés","ess":"Transforme la société par étapes, par la voie légale et institutionnelle : économie de marché encadrée et État social.","pts":[[37.0,59.0]],"my":41.0,"bx":[2]},{"s":"federalisme","n":11,"name":"Fédéralisme européen","tag":"Centre pro-européen","tc":"#1e8449","c":"#1abc9c","xw":"Centre","yw":"Plutôt attaché aux libertés","ess":"Défend une intégration politique poussée de l’Union européenne, jusqu’à un véritable État fédéral (gouvernement, défense et diplomatie communs).","pts":[[52.0,68.0]],"my":32.0,"bx":[3]},{"s":"souverainisme","n":12,"name":"Souverainisme","tag":"Droite & Gauche radicale","tc":"#8e1c1c","c":"#0d1b2a","xw":"À gauche comme à droite","yw":"Plutôt attaché à l’autorité","ess":"Veut reprendre aux institutions supranationales (UE, OTAN…) des pouvoirs pour les rendre à la nation ; présent à gauche comme à droite.","pts":[[23.0,36.0],[73.0,36.0]],"my":64.0,"bx":[1,5]},{"s":"monarchisme","n":13,"name":"Monarchisme constitutionnel","tag":"Droite traditionaliste","tc":"#7b3f00","c":"#1a4f8a","xw":"Droite","yw":"Équilibre autorité / libertés","ess":"Un monarque héréditaire règne sans gouverner ; le pouvoir est exercé par un gouvernement responsable devant un parlement élu.","pts":[[82.5,45.0]],"my":55.0,"bx":[5]},{"s":"libertarianisme","n":14,"name":"Libertarianisme","tag":"Droite/Gauche libérale","tc":"#f39c12","c":"#1a4f8a","xw":"Droite","yw":"Très attaché aux libertés","ess":"Liberté individuelle maximale, État minimal : s’oppose à la fois à l’État social et à la morale imposée par la loi.","pts":[[83.0,86.0]],"my":14.0,"bx":[5]},{"s":"syndicalisme","n":15,"name":"Syndicalisme révolutionnaire","tag":"Mouvement ouvrier","tc":"#c0392b","c":"#c0392b","xw":"Gauche","yw":"Plutôt attaché aux libertés","ess":"Prône l’émancipation des travailleurs par l’action directe (grève générale) et l’organisation syndicale, sans passer par l’État ni les partis.","pts":[[15.0,73.0]],"my":27.0,"bx":[1]},{"s":"republicanisme","n":16,"name":"Républicanisme","tag":"Tradition républicaine","tc":"#1e8449","c":"#1abc9c","xw":"Centre","yw":"Équilibre autorité / libertés","ess":"Fait de la chose publique l’affaire de tous : citoyens égaux devant la loi, laïcité, école publique et primauté de l’intérêt général.","pts":[[46.0,46.0]],"my":54.0,"bx":[3]},{"s":"feminisme","n":17,"name":"Féminisme","tag":"Mouvement d'émancipation","tc":"#8e44ad","c":"#c0392b","xw":"Gauche","yw":"Plutôt attaché aux libertés","ess":"Vise l’égalité réelle entre les femmes et les hommes et la fin des discriminations et des violences sexistes ; un mouvement pluriel (libéral, socialiste, radical…).","pts":[[24.5,68.0]],"my":32.0,"bx":[1]},{"s":"altermondialisme","n":18,"name":"Altermondialisme","tag":"Gauche et mouvements sociaux","tc":"#c0392b","c":"#c0392b","xw":"Gauche","yw":"Plutôt attaché aux libertés","ess":"Conteste la mondialisation néolibérale et défend une autre mondialisation : justice sociale et fiscale, régulation de la finance, biens communs et démocratie participative.","pts":[[26.5,79.5]],"my":20.5,"bx":[1]},{"s":"technocratisme","n":19,"name":"Technocratisme","tag":"Ni gauche ni droite","tc":"#566573","c":"#1abc9c","xw":"Centre","yw":"Plutôt attaché à l’autorité","ess":"Confie les décisions publiques à des experts plutôt qu’aux affrontements partisans, au nom de la compétence et de l’efficacité ; ses critiques y voient un recul du débat démocratique.","pts":[[50.0,24.0]],"my":76.0,"bx":[3]},{"s":"bonapartisme","n":20,"name":"Bonapartisme","tag":"Droite plébiscitaire","tc":"#1a4f8a","c":"#1a4f8a","xw":"Droite","yw":"Très attaché à l’autorité","ess":"Pouvoir exécutif fort, incarné par un chef qui s’appuie directement sur le peuple (plébiscite, référendum) plutôt que sur les partis ; ordre, autorité de l’État et grandeur nationale.","pts":[[72.5,15.0]],"my":85.0,"bx":[5]},{"s":"humanisme","n":21,"name":"Humanisme","tag":"Tradition philosophique","tc":"#117a65","c":"#1abc9c","xw":"Centre","yw":"Très attaché aux libertés","ess":"Place la dignité de la personne, la raison et l’éducation au centre ; fonde les droits de l’homme et la liberté de conscience, sans dogme.","pts":[[49.0,84.0]],"my":16.0,"bx":[3]}];
+var NAVOFF=84;
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---- ouvrir (et montrer) la fiche d'un courant, plus haut sur la page ---- */
+function openIdeo(slug){
+  var card=document.getElementById('ideo-'+slug);
+  if(!card) return false;
+  card.classList.add('open');
+  var top=card.getBoundingClientRect().top+window.pageYOffset-NAVOFF;
+  window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+  card.classList.remove('cp-flash');
+  void card.offsetWidth;
+  card.classList.add('cp-flash');
+  setTimeout(function(){card.classList.remove('cp-flash')},2200);
+  return true;
+}
+var sec=document.getElementById('boussole-politique');
+if(sec){
+  sec.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#ideo-"]');
+    if(!a||a.classList.contains('cp-dot')) return;
+    if(openIdeo(a.getAttribute('href').slice(6))) e.preventDefault();
+  });
+}
+
+/* ---------------------------- la carte ---------------------------- */
+var board=document.getElementById('cpBoard');
+if(board&&D.length){
+  var by={};
+  D.forEach(function(d){by[d.s]=d});
+  var plot=$('.cp-plot',board);
+  var dots=$$('.cp-dot',board);
+  var ruler=$$('.cp-r',board);
+  var lines=$$('.cp-guides line',board);
+  var panel=document.getElementById('cpPanel');
+  var pDef=$('.cp-p-def',panel);
+  var pSel=$('.cp-p-sel',panel);
+  var rows=$$('#cpTable tbody tr[data-cp]');
+  var lock=null,hov=null;
+
+  var meter=function(label,word,cls,marks,l,r){
+    return '<div class="cp-meter-row"><div class="cp-meter-head"><span>'+label+'</span><b>'+esc(word)+'</b></div>'
+      +'<div class="cp-meter '+cls+'" aria-hidden="true">'+marks.map(function(m){return '<i style="left:'+m+'%"></i>'}).join('')+'</div>'
+      +'<div class="cp-meter-ends" aria-hidden="true"><span>'+l+'</span><span>'+r+'</span></div></div>';
+  };
+  var fill=function(d){
+    pSel.innerHTML='<span class="cp-chip" style="--c:'+d.tc+'">'+esc(d.tag)+'</span>'
+      +'<h3 class="cp-pname"><span class="cp-pnum" style="--c:'+d.c+'">'+d.n+'</span><span>'+esc(d.name)+'</span></h3>'
+      +meter('Gauche – droite',d.xw,'cp-meter-x',d.pts.map(function(p){return p[0]}),'Gauche','Droite')
+      +meter('Autorité – libertés',d.yw,'cp-meter-y',[d.my],'Libertés','Autorité')
+      +'<p class="cp-pess">'+esc(d.ess)+'</p>'
+      +'<a class="cp-open" href="#ideo-'+d.s+'">Lire la fiche complète</a>';
+  };
+  var render=function(){
+    var s=hov||lock,d=s?by[s]:null;
+    board.classList.toggle('has-sel',!!d);
+    board.classList.toggle('has-lock',!!lock);
+    dots.forEach(function(el){el.classList.toggle('is-on',!!d&&el.getAttribute('data-cp')===s)});
+    rows.forEach(function(tr){tr.classList.toggle('is-on',!!d&&tr.getAttribute('data-cp')===s)});
+    ruler.forEach(function(r,i){r.classList.toggle('on',!!d&&d.bx.indexOf(i)>-1)});
+    lines.forEach(function(l,i){
+      var p=d&&d.pts[i>>1];
+      if(!p){l.setAttribute('x1',0);l.setAttribute('y1',0);l.setAttribute('x2',0);l.setAttribute('y2',0);return}
+      l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);
+      if(i%2===0){l.setAttribute('x2',p[0]);l.setAttribute('y2',50)}else{l.setAttribute('x2',50);l.setAttribute('y2',p[1])}
+    });
+    if(d){fill(d);pDef.hidden=true;pSel.hidden=false;panel.style.setProperty('--pc',d.c);panel.classList.add('has-c')}
+    else{pDef.hidden=false;pSel.hidden=true;panel.classList.remove('has-c');panel.style.removeProperty('--pc')}
+  };
+  var mouse=function(e){return !e.pointerType||e.pointerType==='mouse'};
+
+  dots.forEach(function(el){
+    var s=el.getAttribute('data-cp');
+    el.addEventListener('pointerenter',function(e){if(mouse(e)){hov=s;render()}});
+    el.addEventListener('pointerleave',function(e){if(mouse(e)){hov=null;render()}});
+    el.addEventListener('focus',function(){hov=s;render()});
+    el.addEventListener('blur',function(){hov=null;render()});
+    el.addEventListener('click',function(e){e.preventDefault();lock=(lock===s)?null:s;render()});
+  });
+  rows.forEach(function(tr){
+    var s=tr.getAttribute('data-cp');
+    tr.addEventListener('pointerenter',function(e){if(mouse(e)){hov=s;render()}});
+    tr.addEventListener('pointerleave',function(e){if(mouse(e)){hov=null;render()}});
+  });
+  plot.addEventListener('click',function(e){if(!e.target.closest('.cp-dot')&&lock){lock=null;render()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(lock||hov)){lock=null;hov=null;render()}});
+  render();
+
+  /* entrée progressive des pastilles à l'arrivée sur la carte */
+  board.classList.add('cp-js');
+  var enter=function(){board.classList.add('cp-in')};
+  if(reduce||!('IntersectionObserver' in window)){enter()}
+  else{
+    var io=new IntersectionObserver(function(es){
+      if(es.some(function(x){return x.isIntersecting})){enter();io.disconnect()}
+    },{threshold:.2});
+    io.observe(board);
+  }
+}
+})();
+</script>
 
 <section id="comparatif" aria-labelledby="compar-title">
   <div class="section-inner">
@@ -2377,6 +3140,52 @@ const ideologies = [
     worldEx:'IWW (USA, Industrial Workers of the World), CNT (Espagne/France)',
     quote:{text:"La grève générale, c\'est la révolution.",author:"Auguste Blanqui, adapté par Sorel"} }
 ];
+
+/* Courants ajoutés le 2026-12-14 : mêmes champs que ci-dessus (rendus par renderIdeologies) */
+ideologies.push(
+  { id:'republicanisme', label:'Tradition républicaine', lc:'#1e8449', bg:'#eafaf1', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>', name:'Républicanisme',
+    def:"Le républicanisme fait de la chose publique l'affaire de tous : des citoyens libres et égaux devant la loi, une souveraineté qui appartient au peuple, la laïcité et l'école publique. L'intérêt général prime sur les appartenances particulières.",
+    history:"Hérité de la République romaine, de Rousseau et de 1789, il s'impose avec la IIIe République (Gambetta, Jules Ferry : école gratuite, laïque et obligatoire en 1881-1882), puis avec la loi de séparation des Églises et de l'État (1905). Aujourd'hui, la plupart des partis se réclament de l'idéal républicain, avec des lectures parfois très différentes.",
+    thinkers:['Jean-Jacques Rousseau','Condorcet','Léon Gambetta','Jules Ferry','Ferdinand Buisson'],
+    franceEx:'Parti radical de gauche (PRG), Les Républicains (LR) ; la référence républicaine est revendiquée par la plupart des partis, de gauche comme de droite',
+    worldEx:'États-Unis (république des Pères fondateurs), Italie (Parti républicain italien, héritier de Mazzini)',
+    quote:{text:"La France est une République indivisible, laïque, démocratique et sociale.",author:"Constitution de 1958, article 1er"} },
+  { id:'feminisme', label:"Mouvement d'émancipation", lc:'#8e44ad', bg:'#f5eef8', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="9" y1="19" x2="15" y2="19"/></svg>', name:'Féminisme',
+    def:"Le féminisme vise l'égalité réelle entre les femmes et les hommes (droits civiques, travail, éducation, maîtrise de leur corps) et la fin des discriminations et des violences sexistes. C'est un mouvement pluriel : libéral, socialiste, radical, universaliste ou intersectionnel.",
+    history:"Structuré dès la Révolution (Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne, 1791), puis porté par les suffragistes et par le MLF des années 1970. En France : droit de vote des femmes (1944), contraception (loi Neuwirth, 1967), IVG (loi Veil, 1975), parité en politique (2000), liberté de recourir à l'IVG inscrite dans la Constitution (2024). Les courants s'opposent parfois sur les priorités et sur les moyens.",
+    thinkers:['Olympe de Gouges','Simone de Beauvoir','Hubertine Auclert','Gisèle Halimi','Simone Veil'],
+    franceEx:'Planning familial, Osez le féminisme !, NousToutes, Fondation des femmes : des associations plus que des partis',
+    worldEx:'Suffragistes britanniques (Emmeline Pankhurst), #MeToo (États-Unis, 2017) ; la Nouvelle-Zélande est le premier pays à accorder le droit de vote aux femmes (1893)',
+    quote:{text:"On ne naît pas femme : on le devient.",author:"Simone de Beauvoir, Le Deuxième Sexe (1949)"} },
+  { id:'altermondialisme', label:'Gauche et mouvements sociaux', lc:'#c0392b', bg:'#fdecea', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', name:'Altermondialisme',
+    def:"L'altermondialisme ne rejette pas la mondialisation mais en conteste la forme néolibérale. Il défend une autre mondialisation : justice sociale et fiscale, régulation de la finance, protection des biens communs et de l'environnement, démocratie participative.",
+    history:"Né dans les années 1990 (soulèvement zapatiste de 1994, manifestations de Seattle contre l'OMC en 1999). En France : ATTAC (1998), qui réclame une taxation des transactions financières, et José Bové, de la Confédération paysanne (Millau, 1999). Le Forum social mondial de Porto Alegre (2001) fait de « Un autre monde est possible » son slogan.",
+    thinkers:['Susan George','Ignacio Ramonet','José Bové','Bernard Cassen','Naomi Klein'],
+    franceEx:'ATTAC, Confédération paysanne, Les Amis de la Terre ; sensibilité présente à gauche et chez les écologistes',
+    worldEx:'Forum social mondial (Porto Alegre, Dakar, Tunis…), Via Campesina, mouvement Occupy (2011)',
+    quote:{text:"Un autre monde est possible.",author:"Slogan du Forum social mondial, Porto Alegre (2001)"} },
+  { id:'technocratisme', label:'Ni gauche ni droite', lc:'#566573', bg:'#eef1f4', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>', name:'Technocratisme',
+    def:"Le technocratisme confie les décisions publiques à des experts (ingénieurs, économistes, hauts fonctionnaires) plutôt qu'aux affrontements partisans. Il met en avant la compétence, l'efficacité et la rationalité, et se veut pragmatique, « ni de gauche ni de droite ».",
+    history:"Ses racines remontent à Saint-Simon (début du XIXe siècle), qui voulait confier la société aux savants et aux industriels. En France, il s'incarne après 1945 dans la planification (Commissariat au Plan de Jean Monnet, 1946), l'ENA (1945, remplacée par l'INSP en 2022) et les grands corps de l'État. Ses partisans y voient un gage d'efficacité ; ses critiques, un recul du débat démocratique.",
+    thinkers:['Henri de Saint-Simon','Auguste Comte','Thorstein Veblen','Jean Monnet','Michel Debré'],
+    franceEx:"Grands corps de l'État (Inspection des finances, Conseil d'État), Commissariat au Plan puis France Stratégie : un courant transversal, présent à gauche, au centre et à droite",
+    worldEx:'Gouvernements « techniques » en Italie (Mario Monti en 2011, Mario Draghi en 2021) ; Singapour, souvent citée comme exemple de gouvernance technocratique',
+    quote:{text:"L'âge d'or du genre humain n'est point derrière nous, il est au-devant.",author:"Henri de Saint-Simon"} },
+  { id:'bonapartisme', label:'Droite plébiscitaire', lc:'#1a4f8a', bg:'#e8f0fa', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>', name:'Bonapartisme',
+    def:"Le bonapartisme repose sur un pouvoir exécutif fort, incarné par un chef qui s'appuie directement sur le peuple (plébiscite, référendum) plutôt que sur les partis et le Parlement. Il allie autorité de l'État, ordre, grandeur nationale et modernisation.",
+    history:"Né avec Napoléon Ier (Consulat puis Empire, 1799-1815) : Code civil (1804), préfets, lycées, Banque de France. Repris par Napoléon III (Second Empire, 1852-1870, jusqu'à la défaite de Sedan), qui mêle plébiscites, essor économique et mesures sociales. L'historien René Rémond en fait l'une des « trois droites » françaises, dont le gaullisme serait un héritier.",
+    thinkers:['Napoléon Ier','Napoléon III','Eugène Rouher','Georges Haussmann'],
+    franceEx:"Mouvement bonapartiste de l'« Appel au peuple » (IIIe République) ; aujourd'hui, surtout des associations de mémoire comme le Souvenir napoléonien",
+    worldEx:"Premier Empire : diffusion du Code civil et de l'administration centralisée en Europe ; notion voisine du « césarisme », étudiée par Gramsci",
+    quote:{text:"L'Empire, c'est la paix.",author:"Napoléon III, discours de Bordeaux (1852)"} },
+  { id:'humanisme', label:'Tradition philosophique', lc:'#117a65', bg:'#e8f6f3', icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>', name:'Humanisme',
+    def:"L'humanisme place la dignité de la personne humaine au centre de la réflexion morale et politique. Il défend la raison, l'éducation, la liberté de conscience et les droits de chacun, et refuse de soumettre l'individu à un dogme ou à un pouvoir absolu.",
+    history:"Né à la Renaissance (Pic de la Mirandole, Érasme, Rabelais, Montaigne), qui redécouvre les textes antiques et fait de l'éducation l'outil de l'émancipation. Les Lumières puis la Déclaration des droits de l'homme et du citoyen (1789) en font un principe politique ; la Déclaration universelle des droits de l'homme (1948), à laquelle René Cassin a participé, en est l'héritière. Il existe des humanismes laïque, chrétien ou socialiste.",
+    thinkers:['Érasme','Montaigne','Pic de la Mirandole','Victor Hugo','René Cassin'],
+    franceEx:"Ligue des droits de l'Homme, Ligue de l'enseignement, Amnesty International France ; une référence partagée par des courants de tous bords",
+    worldEx:"ONU (Déclaration universelle des droits de l'homme, 1948), Cour européenne des droits de l'homme (Strasbourg), Humanists International",
+    quote:{text:"Je suis homme, et rien de ce qui est humain ne m'est étranger.",author:"Térence, L'Héautontimorouménos (163 av. J.-C.)"} }
+);
 
 /* ============================================================
    DATA - PARTIS
