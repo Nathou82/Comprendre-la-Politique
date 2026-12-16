@@ -1730,7 +1730,7 @@
       <p class="section-subtitle">Vous pensez avoir trouvé votre orientation politique ? Cliquez sur le parti qui vous correspond le mieux. Si non, faites votre <a href="profil-politique.html" style="color:var(--blue2);font-weight:700">test d'orientation politique</a></p>
     </div>
     <div class="vote-party-wrap reveal">
-      <p class="vote-party-intro">Choisissez un parti ci-dessous. Le vote est anonyme, et vous pouvez modifier votre choix une seule fois. La part des votes s'affiche en pourcentage &agrave; droite de chaque parti.</p>
+      <p class="vote-party-intro">Choisissez un parti ci-dessous. Le vote est anonyme, et vous pouvez modifier votre choix deux fois. La part des votes s'affiche en pourcentage &agrave; droite de chaque parti.</p>
       <div class="vote-party-toolbar">
         <span class="vote-party-count" id="votePartyCount"><b>0</b> vote</span>
         <div class="vote-party-display-switch" role="group" aria-label="Changer l'affichage des votes">
@@ -1749,7 +1749,7 @@
       <div class="vote-party-list" id="votePartyGrid" role="group" aria-label="Choisir votre parti">
         <button class="vote-party-row" type="button" data-vote-party="Rassemblement National" style="--party-color:#1c80ce;">
           <span class="vote-party-main">
-            <span class="vote-party-logo"><img src="https://www.tv83.info/wp-content/uploads/2024/02/Logo_alternatif_Rassemblement_national_2018.png" alt="Logo Rassemblement National" loading="lazy"></span>
+            <span class="vote-party-logo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGtcP39KmQbkyZZA8I2nXIZ5ytk_zyS11TRTOU4LGXfw&amp;s=10" alt="Logo Rassemblement National" loading="lazy" onerror="this.onerror=null;this.src='https://www.tv83.info/wp-content/uploads/2024/02/Logo_alternatif_Rassemblement_national_2018.png'"></span>
             <span class="vote-party-info"><span class="vote-party-name">Rassemblement National</span><span class="vote-party-bar" aria-hidden="true"><i data-vote-bar="Rassemblement National"></i></span></span>
           </span>
           <span class="vote-party-total-wrap">
@@ -4550,6 +4550,7 @@ if (voteButtons.length && feedbackEl) {
     uid: null,
     currentVote: null,
     hasChangedVote: false,
+    changeCount: 0,
     isSaving: false
   };
 
@@ -4723,6 +4724,13 @@ if (voteButtons.length && feedbackEl) {
     });
   }
 
+  const MAX_VOTE_CHANGES = 2;
+  function getChangeCount(data) {
+    const n = Number(data && data.changeCount);
+    if (Number.isFinite(n) && n > 0) return Math.min(n, MAX_VOTE_CHANGES);
+    return data && data.hasChangedVote ? 1 : 0;
+  }
+
   async function fetchUserVote(uid) {
     const voteRef = doc(db, "partyVotes", uid);
     const voteSnap = await getDoc(voteRef);
@@ -4730,6 +4738,7 @@ if (voteButtons.length && feedbackEl) {
     if (!voteSnap.exists()) {
       state.currentVote = null;
       state.hasChangedVote = false;
+      state.changeCount = 0;
       renderSelection();
       setFeedback("Vous n'avez pas encore vote. Cliquez sur un parti pour enregistrer votre choix.", "info");
       return;
@@ -4737,14 +4746,16 @@ if (voteButtons.length && feedbackEl) {
 
     const data = voteSnap.data() || {};
     state.currentVote = normalizePartyName(data.party);
-    state.hasChangedVote = Boolean(data.hasChangedVote);
+    state.changeCount = getChangeCount(data);
+    state.hasChangedVote = state.changeCount > 0;
     renderSelection();
 
     if (state.currentVote) {
-      if (state.hasChangedVote) {
-        setFeedback("Vote charge : " + state.currentVote + ". Vous avez deja utilise votre modification.", "warn");
+      const left = MAX_VOTE_CHANGES - state.changeCount;
+      if (left <= 0) {
+        setFeedback("Vote charge : " + state.currentVote + ". Vous avez deja utilise vos " + MAX_VOTE_CHANGES + " modifications.", "warn");
       } else {
-        setFeedback("Vote charge : " + state.currentVote + ". Vous pouvez encore modifier votre vote une fois.", "success");
+        setFeedback("Vote charge : " + state.currentVote + ". Vous pouvez encore modifier votre vote " + left + " fois.", "success");
       }
     } else {
       setFeedback("Aucun vote detecte pour ce compte anonyme.", "info");
@@ -4770,12 +4781,14 @@ if (voteButtons.length && feedbackEl) {
           party: normalizedNextParty,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
-          hasChangedVote: false
+          hasChangedVote: false,
+          changeCount: 0
         });
         state.currentVote = normalizedNextParty;
         state.hasChangedVote = false;
+        state.changeCount = 0;
         renderSelection();
-        setFeedback("Vote enregistre pour " + normalizedNextParty + ". Vous pouvez modifier ce vote une seule fois.", "success");
+        setFeedback("Vote enregistre pour " + normalizedNextParty + ". Vous pouvez modifier ce vote " + MAX_VOTE_CHANGES + " fois.", "success");
         return;
       }
 
@@ -4784,21 +4797,25 @@ if (voteButtons.length && feedbackEl) {
         return;
       }
 
-      if (state.hasChangedVote) {
-        setFeedback("Modification bloquee : vous avez deja utilise votre unique changement de vote.", "warn");
+      if (state.changeCount >= MAX_VOTE_CHANGES) {
+        setFeedback("Modification bloquee : vous avez deja utilise vos " + MAX_VOTE_CHANGES + " changements de vote.", "warn");
         return;
       }
 
+      const nextCount = state.changeCount + 1;
       await updateDoc(voteRef, {
         party: normalizedNextParty,
         updatedAt: serverTimestamp(),
-        hasChangedVote: true
+        hasChangedVote: true,
+        changeCount: nextCount
       });
 
       state.currentVote = normalizedNextParty;
       state.hasChangedVote = true;
+      state.changeCount = nextCount;
       renderSelection();
-      setFeedback("Vote modifie vers " + normalizedNextParty + ". Vous ne pouvez plus le modifier maintenant.", "success");
+      const remaining = MAX_VOTE_CHANGES - nextCount;
+      setFeedback("Vote modifie vers " + normalizedNextParty + ". " + (remaining > 0 ? "Il vous reste " + remaining + " modification." : "Vous ne pouvez plus le modifier maintenant."), "success");
     } catch (error) {
       console.error("Erreur Firebase vote:", error);
       setFeedback("Erreur lors de l'enregistrement du vote. Reessayez dans un instant.", "error");
