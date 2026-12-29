@@ -2526,7 +2526,7 @@
         <div class="vote-party-leader-content">
           <div class="vote-party-leader-label">Actuellement en tête</div>
           <div class="vote-party-leader-name" id="votePartyLeaderName">En attente des premiers votes</div>
-          <div class="vote-party-leader-text" id="votePartyLeaderText">Le parti le plus vote apparaitra ici automatiquement.</div>
+          <div class="vote-party-leader-text" id="votePartyLeaderText">Le parti le plus voté apparaîtra ici automatiquement.</div>
         </div>
       </div>
       <div class="vote-party-list" id="votePartyGrid" role="group" aria-label="Choisir votre parti">
@@ -2711,7 +2711,7 @@
           </span>
         </button>
       </div>
-      <div class="vote-party-feedback" id="votePartyFeedback" data-state="info">Connexion securisee en cours...</div>
+      <div class="vote-party-feedback" id="votePartyFeedback" data-state="info">Connexion sécurisée en cours...</div>
       <p class="vote-party-note">Vote pédagogique réalisé par les visiteurs du site : il n'a pas valeur de sondage et ne représente pas l'opinion des Français.</p>
     </div>
   </div>
@@ -5774,7 +5774,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { collection, doc, getDoc, getFirestore, onSnapshot, serverTimestamp, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { collection, doc, getCountFromServer, getDoc, getFirestore, query, serverTimestamp, setDoc, updateDoc, where } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAAU02SCVuDBzJqn9rFfJwzg4UYOH6OctI",
@@ -5793,6 +5793,7 @@ const voteTotals = Array.from(document.querySelectorAll("[data-vote-total]"));
 const feedbackEl = document.getElementById("votePartyFeedback");
 const leaderEl = document.getElementById("votePartyLeader");
 const leaderLogoEl = document.getElementById("votePartyLeaderLogo");
+const leaderLabelEl = leaderEl ? leaderEl.querySelector(".vote-party-leader-label") : null;
 const leaderNameEl = document.getElementById("votePartyLeaderName");
 const leaderTextEl = document.getElementById("votePartyLeaderText");
 const voteBars = Array.from(document.querySelectorAll("[data-vote-bar]"));
@@ -5877,8 +5878,8 @@ if (voteButtons.length && feedbackEl) {
   const voteDisplayState = {
     mode: "percent",
     counts: Object.create(null),
-    firstVoteMsByParty: Object.create(null),
-    totalVotes: 0
+    totalVotes: 0,
+    ready: false
   };
 
   function normalizePartyName(rawParty) {
@@ -5889,16 +5890,6 @@ if (voteButtons.length && feedbackEl) {
     }
     const aliasKey = Object.keys(PARTY_ALIASES).find((key) => key.toLowerCase() === party.toLowerCase());
     return aliasKey ? PARTY_ALIASES[aliasKey] : party;
-  }
-
-  function getVoteTimeMs(voteTime) {
-    if (!voteTime) return Number.POSITIVE_INFINITY;
-    if (typeof voteTime.toMillis === "function") return voteTime.toMillis();
-    if (typeof voteTime.seconds === "number") {
-      const nanos = typeof voteTime.nanoseconds === "number" ? voteTime.nanoseconds : 0;
-      return (voteTime.seconds * 1000) + Math.floor(nanos / 1000000);
-    }
-    return Number.POSITIVE_INFINITY;
   }
 
   function setFeedback(text, tone = "info") {
@@ -5949,34 +5940,32 @@ if (voteButtons.length && feedbackEl) {
     if (voteCountEl) voteCountEl.innerHTML = "<b>" + totalVotes + "</b> vote" + (totalVotes > 1 ? "s" : "");
   }
 
-  function renderDominantParty(counts, firstVoteMsByParty, totalVotes) {
+  function renderDominantParty(counts, totalVotes) {
     if (!leaderEl || !leaderLogoEl || !leaderNameEl || !leaderTextEl) return;
 
-    let winnerParty = null;
-    let winnerCount = -1;
-    let winnerFirstVoteMs = Number.POSITIVE_INFINITY;
+    const winnerCount = Math.max(0, ...canonicalParties.map((party) => counts[party] || 0));
+    const winners = winnerCount > 0 ? canonicalParties.filter((party) => counts[party] === winnerCount) : [];
+    const winnerParty = winners[0];
+    if (leaderLabelEl) leaderLabelEl.textContent = winners.length > 1 ? "À égalité en tête" : "Actuellement en tête";
 
-    canonicalParties.forEach((party) => {
-      const count = counts[party] || 0;
-      const firstVoteMs = firstVoteMsByParty[party];
-
-      if (count > winnerCount) {
-        winnerParty = party;
-        winnerCount = count;
-        winnerFirstVoteMs = firstVoteMs;
-        return;
-      }
-
-      if (count === winnerCount && count > 0 && firstVoteMs < winnerFirstVoteMs) {
-        winnerParty = party;
-        winnerFirstVoteMs = firstVoteMs;
-      }
-    });
-
-    if (!winnerParty || winnerCount <= 0) {
+    if (!winnerParty) {
       leaderLogoEl.innerHTML = "";
       leaderNameEl.textContent = "En attente des premiers votes";
-      leaderTextEl.textContent = "Le parti le plus vote apparaitra ici automatiquement.";
+      leaderTextEl.textContent = "Le parti le plus voté apparaîtra ici automatiquement.";
+      leaderEl.style.borderColor = "";
+      leaderEl.style.boxShadow = "";
+      return;
+    }
+
+    const leaderValue = voteDisplayState.mode === "count"
+      ? formatVoteCount(winnerCount) + " vote" + (winnerCount > 1 ? "s" : "")
+      : formatVotePercentage(winnerCount, totalVotes) + " des votes";
+
+    if (winners.length > 1) {
+      const names = winners.map((party) => (partyVisuals.get(party) || { name: party }).name);
+      leaderLogoEl.innerHTML = "<span aria-hidden=\"true\" style=\"font-size:1.8rem;font-weight:800;color:#2563a8\">=</span>";
+      leaderNameEl.textContent = names.length > 3 ? names.length + " partis" : names.slice(0, -1).join(", ") + " et " + names[names.length - 1];
+      leaderTextEl.textContent = "Avec " + leaderValue + " chacun, ces partis sont actuellement en tête.";
       leaderEl.style.borderColor = "";
       leaderEl.style.boxShadow = "";
       return;
@@ -5984,10 +5973,7 @@ if (voteButtons.length && feedbackEl) {
 
     const winnerVisual = partyVisuals.get(winnerParty) || { name: winnerParty, logo: "", color: "#2563a8" };
     leaderNameEl.textContent = winnerVisual.name;
-    const leaderValue = voteDisplayState.mode === "count"
-      ? formatVoteCount(winnerCount) + " vote" + (winnerCount > 1 ? "s" : "")
-      : formatVotePercentage(winnerCount, totalVotes) + " des votes";
-    leaderTextEl.textContent = "Avec " + leaderValue + ", ce parti est actuellement en tete.";
+    leaderTextEl.textContent = "Avec " + leaderValue + ", ce parti est actuellement en tête.";
     leaderLogoEl.innerHTML = winnerVisual.logo
       ? "<img src=\"" + winnerVisual.logo + "\" alt=\"Logo " + winnerVisual.name + "\" loading=\"lazy\">"
       : "";
@@ -5995,37 +5981,51 @@ if (voteButtons.length && feedbackEl) {
     leaderEl.style.boxShadow = "0 0 0 2px " + winnerVisual.color;
   }
 
-  function subscribeVoteTotals() {
-    const votesCol = collection(db, "partyVotes");
-    onSnapshot(votesCol, (snapshot) => {
+  function showVoteTotals(counts) {
+    voteDisplayState.counts = counts;
+    voteDisplayState.totalVotes = canonicalParties.reduce((sum, party) => sum + (counts[party] || 0), 0);
+    renderVoteTotals(counts, voteDisplayState.totalVotes);
+    renderDominantParty(counts, voteDisplayState.totalVotes);
+  }
+
+  // Tous les noms sous lesquels un parti a pu être enregistré : « Rassemblement National », « RN »…
+  const namesByParty = new Map(canonicalParties.map((party) => [party, [party]]));
+  Object.keys(PARTY_ALIASES).forEach((alias) => {
+    const names = namesByParty.get(PARTY_ALIASES[alias]);
+    if (names && !names.includes(alias)) names.push(alias);
+  });
+
+  // Totaux : Firestore compte lui-même les votes de chaque parti (1 lecture facturée
+  // par tranche de 1 000 votes), sans envoyer tous les votes à chaque visiteur.
+  let totalsRun = 0;
+  async function loadVoteTotals() {
+    const run = ++totalsRun;
+    voteDisplayState.ready = false;
+    try {
       const counts = Object.create(null);
-      const firstVoteMsByParty = Object.create(null);
-      canonicalParties.forEach((party) => {
-        counts[party] = 0;
-        firstVoteMsByParty[party] = Number.POSITIVE_INFINITY;
-      });
-
-      snapshot.forEach((voteDoc) => {
-        const data = voteDoc.data() || {};
-        const normalized = normalizePartyName(data.party);
-        if (normalized && Object.prototype.hasOwnProperty.call(counts, normalized)) {
-          counts[normalized] += 1;
-          const voteTimeMs = getVoteTimeMs(data.updatedAt || data.createdAt);
-          if (voteTimeMs < firstVoteMsByParty[normalized]) {
-            firstVoteMsByParty[normalized] = voteTimeMs;
-          }
-        }
-      });
-
-      const totalVotes = Object.values(counts).reduce((sum, count) => sum + count, 0);
-      voteDisplayState.counts = counts;
-      voteDisplayState.firstVoteMsByParty = firstVoteMsByParty;
-      voteDisplayState.totalVotes = totalVotes;
-      renderVoteTotals(counts, totalVotes);
-      renderDominantParty(counts, firstVoteMsByParty, totalVotes);
-    }, (error) => {
+      await Promise.all(canonicalParties.map(async (party) => {
+        const snap = await getCountFromServer(query(collection(db, "partyVotes"), where("party", "in", namesByParty.get(party))));
+        counts[party] = snap.data().count;
+      }));
+      if (run !== totalsRun) return;
+      voteDisplayState.ready = true;
+      showVoteTotals(counts);
+    } catch (error) {
       console.error("Erreur total votes:", error);
-    });
+    }
+  }
+
+  // Après un vote : le total est ajusté sur place, sans nouvelle lecture. S'il n'était pas
+  // encore affiché quand le vote est parti, il est recalculé pour ne pas compter ce vote deux fois.
+  function moveVote(previousParty, nextParty, wasReady) {
+    if (!wasReady) {
+      loadVoteTotals();
+      return;
+    }
+    const counts = Object.assign(Object.create(null), voteDisplayState.counts);
+    if (previousParty && counts[previousParty]) counts[previousParty] -= 1;
+    counts[nextParty] = (counts[nextParty] || 0) + 1;
+    showVoteTotals(counts);
   }
 
   function renderSelection() {
@@ -6060,7 +6060,7 @@ if (voteButtons.length && feedbackEl) {
       state.hasChangedVote = false;
       state.changeCount = 0;
       renderSelection();
-      setFeedback("Vous n'avez pas encore vote. Cliquez sur un parti pour enregistrer votre choix.", "info");
+      setFeedback("Vous n'avez pas encore voté. Cliquez sur un parti pour enregistrer votre choix.", "info");
       return;
     }
 
@@ -6073,12 +6073,12 @@ if (voteButtons.length && feedbackEl) {
     if (state.currentVote) {
       const left = MAX_VOTE_CHANGES - state.changeCount;
       if (left <= 0) {
-        setFeedback("Vote charge : " + state.currentVote + ". Vous avez deja utilise vos " + MAX_VOTE_CHANGES + " modifications.", "warn");
+        setFeedback("Vote chargé : " + state.currentVote + ". Vous avez déjà utilisé vos " + MAX_VOTE_CHANGES + " modifications.", "warn");
       } else {
-        setFeedback("Vote charge : " + state.currentVote + ". Vous pouvez encore modifier votre vote " + left + " fois.", "success");
+        setFeedback("Vote chargé : " + state.currentVote + ". Vous pouvez encore modifier votre vote " + left + " fois.", "success");
       }
     } else {
-      setFeedback("Aucun vote detecte pour ce compte anonyme.", "info");
+      setFeedback("Aucun vote détecté pour ce compte anonyme.", "info");
     }
   }
 
@@ -6092,6 +6092,7 @@ if (voteButtons.length && feedbackEl) {
     if (state.isSaving) return;
 
     const voteRef = doc(db, "partyVotes", state.uid);
+    const wasReady = voteDisplayState.ready;
 
     try {
       setBusy(true);
@@ -6108,17 +6109,18 @@ if (voteButtons.length && feedbackEl) {
         state.hasChangedVote = false;
         state.changeCount = 0;
         renderSelection();
-        setFeedback("Vote enregistre pour " + normalizedNextParty + ". Vous pouvez modifier ce vote " + MAX_VOTE_CHANGES + " fois.", "success");
+        moveVote(null, normalizedNextParty, wasReady);
+        setFeedback("Vote enregistré pour " + normalizedNextParty + ". Vous pouvez modifier ce vote " + MAX_VOTE_CHANGES + " fois.", "success");
         return;
       }
 
       if (state.currentVote === normalizedNextParty) {
-        setFeedback("Vous avez deja vote pour " + normalizedNextParty + ".", "warn");
+        setFeedback("Vous avez déjà voté pour " + normalizedNextParty + ".", "warn");
         return;
       }
 
       if (state.changeCount >= MAX_VOTE_CHANGES) {
-        setFeedback("Modification bloquee : vous avez deja utilise vos " + MAX_VOTE_CHANGES + " changements de vote.", "warn");
+        setFeedback("Modification bloquée : vous avez déjà utilisé vos " + MAX_VOTE_CHANGES + " changements de vote.", "warn");
         return;
       }
 
@@ -6130,15 +6132,16 @@ if (voteButtons.length && feedbackEl) {
         changeCount: nextCount
       });
 
+      moveVote(state.currentVote, normalizedNextParty, wasReady);
       state.currentVote = normalizedNextParty;
       state.hasChangedVote = true;
       state.changeCount = nextCount;
       renderSelection();
       const remaining = MAX_VOTE_CHANGES - nextCount;
-      setFeedback("Vote modifie vers " + normalizedNextParty + ". " + (remaining > 0 ? "Il vous reste " + remaining + " modification." : "Vous ne pouvez plus le modifier maintenant."), "success");
+      setFeedback("Vote modifié vers " + normalizedNextParty + ". " + (remaining > 0 ? "Il vous reste " + remaining + " modification." : "Vous ne pouvez plus le modifier maintenant."), "success");
     } catch (error) {
       console.error("Erreur Firebase vote:", error);
-      setFeedback("Erreur lors de l'enregistrement du vote. Reessayez dans un instant.", "error");
+      setFeedback("Erreur lors de l'enregistrement du vote. Réessayez dans un instant.", "error");
     } finally {
       setBusy(false);
     }
@@ -6155,46 +6158,59 @@ if (voteButtons.length && feedbackEl) {
       voteDisplayState.mode = nextMode;
       syncVoteDisplayButtons();
       renderVoteTotals(voteDisplayState.counts, voteDisplayState.totalVotes);
-      renderDominantParty(voteDisplayState.counts, voteDisplayState.firstVoteMsByParty, voteDisplayState.totalVotes);
+      renderDominantParty(voteDisplayState.counts, voteDisplayState.totalVotes);
     });
   });
 
   const initialCounts = Object.create(null);
-  const initialFirstVoteMs = Object.create(null);
   canonicalParties.forEach((party) => {
     initialCounts[party] = 0;
-    initialFirstVoteMs[party] = Number.POSITIVE_INFINITY;
   });
   voteDisplayState.counts = initialCounts;
-  voteDisplayState.firstVoteMsByParty = initialFirstVoteMs;
   voteDisplayState.totalVotes = 0;
   syncVoteDisplayButtons();
   renderVoteTotals(initialCounts, 0);
-  renderDominantParty(initialCounts, initialFirstVoteMs, 0);
-  subscribeVoteTotals();
+  renderDominantParty(initialCounts, 0);
 
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) return;
-    state.uid = user.uid;
-    try {
-      await fetchUserVote(user.uid);
-    } catch (error) {
-      console.error("Erreur chargement vote:", error);
-      setFeedback("Connexion etablie, mais le chargement du vote a echoue.", "error");
-    }
-  });
+  /* Rien n'est lu tant que le visiteur n'approche pas du bloc de vote. */
+  function startVote() {
+    loadVoteTotals();
 
-  signInAnonymously(auth).catch((error) => {
-    console.error("Erreur auth anonyme:", error);
-    setFeedback("Connexion anonyme impossible. Verifiez la configuration Firebase.", "error");
-  });
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      state.uid = user.uid;
+      try {
+        await fetchUserVote(user.uid);
+      } catch (error) {
+        console.error("Erreur chargement vote:", error);
+        setFeedback("Connexion établie, mais le chargement du vote a échoué.", "error");
+      }
+    });
+
+    signInAnonymously(auth).catch((error) => {
+      console.error("Erreur auth anonyme:", error);
+      setFeedback("Connexion anonyme impossible. Vérifiez la configuration Firebase.", "error");
+    });
+  }
+
+  const voteSection = document.getElementById("vote-parti");
+  if (voteSection && "IntersectionObserver" in window) {
+    const voteObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      voteObserver.disconnect();
+      startVote();
+    }, { rootMargin: "800px 0px" });
+    voteObserver.observe(voteSection);
+  } else {
+    startVote();
+  }
 }
 </script>
 <script type="module" id="feedback-widget-inline-js">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, doc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAAU02SCVuDBzJqn9rFfJwzg4UYOH6OctI",authDomain:"comprendre-la-politique-7447f.firebaseapp.com",projectId:"comprendre-la-politique-7447f",storageBucket:"comprendre-la-politique-7447f.firebasestorage.app",messagingSenderId:"1068084941843",appId:"1:1068084941843:web:7320a2ee48d9ae808c1be6"};
-const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+const app=getApps().length?getApp():initializeApp(firebaseConfig);const db=getFirestore(app);
 const positiveIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.5 14 10h5.2a2 2 0 0 1 1.92 2.55l-1.55 5.4A4 4 0 0 1 15.72 21H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2.2a2 2 0 0 0 1.66-.9L14 4.5a1.2 1.2 0 0 1 1 .97Z"/></svg>';
 const negativeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3"/><path d="M9 18.5 10 14H4.8a2 2 0 0 1-1.92-2.55l1.55-5.4A4 4 0 0 1 8.28 3H17a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2.2a2 2 0 0 0-1.66.9L10 19.5a1.2 1.2 0 0 1-1-.97Z"/></svg>';
 function currentPagePath(){if(window.location.protocol==="file:"){return "/"+(window.location.pathname.split(/[\\/]/).pop()||"index.html")}const path=window.location.pathname||"/";return path.endsWith("/")?"/":path}
