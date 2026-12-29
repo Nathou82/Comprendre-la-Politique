@@ -1805,6 +1805,34 @@
 @media(max-width:380px){.nav-logo{font-size:.9rem}.nav-support-link .support-heart{display:none}}
 @media(max-width:640px){html{overflow-x:hidden}}
 @media(max-width:340px){.nav-logo{font-size:.8rem}.nav-actions{gap:.25rem}}
+
+/* Encart guide PDF */
+.gpe{position:relative;display:flex;align-items:center;gap:1.9rem;margin:3.2rem 0 0;padding:1.35rem 1.9rem;border:1px solid rgba(212,168,67,.45);border-radius:16px;background:linear-gradient(100deg,#fffdf8 0%,#fbf3e0 100%);box-shadow:0 2px 16px rgba(13,27,42,.06);text-align:left}
+.gpe p{margin:0;padding:0}
+.gpe-book{position:relative;flex:0 0 auto;width:108px;margin:-1.9rem 0 -.5rem .2rem;transform:perspective(800px) rotateY(-12deg) rotateX(2deg);transition:transform .35s ease}
+.gpe:hover .gpe-book{transform:perspective(800px) rotateY(-4deg) rotateX(1deg)}
+.gpe-book img{display:block;width:100%;height:auto;border-radius:2px 5px 5px 2px;box-shadow:8px 13px 24px rgba(13,27,42,.28),2px 2px 5px rgba(13,27,42,.22)}
+.gpe-book::after{content:"";position:absolute;top:2px;bottom:2px;right:-3px;width:3px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(90deg,#f4f6fa 0 1px,#c9d1de 1px 2px)}
+.gpe-body{flex:1 1 auto;min-width:0}
+.gpe .gpe-kicker{font-size:.7rem;font-weight:700;letter-spacing:.11em;line-height:1.4;text-transform:uppercase;color:#7d5a10}
+.gpe .gpe-title{margin-top:.35rem;font-family:'Playfair Display',Georgia,serif;font-size:1.38rem;font-weight:700;line-height:1.25;color:#0d1b2a;text-wrap:balance}
+.gpe .gpe-text{margin-top:.5rem;max-width:62ch;font-size:.93rem;line-height:1.6;color:#3a4a5c}
+.gpe-cta{flex:0 0 auto;text-align:center}
+.gpe-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.82rem 1.35rem;border-radius:10px;background:#0d1b2a;color:#fff;font-size:.92rem;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.gpe-btn:hover{background:#1a4f8a;color:#fff;transform:translateY(-1px)}
+.gpe-btn:focus-visible{outline:3px solid #2563a8;outline-offset:3px}
+.gpe .gpe-meta{margin-top:.55rem;font-size:.8rem;line-height:1.4;color:#3a4a5c}
+@media(max-width:760px){
+.gpe{display:grid;grid-template-columns:78px 1fr;gap:1rem 1.15rem;padding:1.2rem 1.15rem 1.25rem}
+.gpe-book{width:78px;margin:-1.7rem 0 0}
+.gpe-body{display:contents}
+.gpe .gpe-title{font-size:1.18rem}
+.gpe .gpe-text{grid-column:1/-1;margin-top:0}
+.gpe-cta{grid-column:1/-1}
+.gpe-btn{display:flex}
+}
+@media(prefers-reduced-motion:reduce){.gpe-book,.gpe-btn{transition:none}}
+@media print{.gpe{display:none}}
 </style>
 </head>
 <body>
@@ -2135,6 +2163,21 @@
         <div style="font-size:.9rem">Sélectionnez un parti et cliquez sur <strong>Afficher</strong> pour voir son évolution</div>
       </div>
     </div>
+<!-- Encart guide PDF -->
+<aside class="gpe" aria-label="Guide PDF Comprendre la politique française">
+  <div class="gpe-book"><img src="data:image/webp;base64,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" width="216" height="306" alt="" decoding="async"></div>
+  <div class="gpe-body">
+    <div class="gpe-head">
+      <p class="gpe-kicker">Guide PDF · Édition présidentielle 2027</p>
+      <p class="gpe-title">L'histoire politique, de 1789 à la présidentielle 2027</p>
+    </div>
+    <p class="gpe-text">Le guide retrace les grandes élections, propose une frise de 1958 à 2026 et confronte douze idées reçues à ce que disent les textes.</p>
+  </div>
+  <div class="gpe-cta">
+    <a class="gpe-btn" href="guide-politique.html" onclick="if(window.gtag)gtag('event','clic_encart_guide')">Découvrir le guide <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="gpe-meta">4,99&nbsp;€ · 78&nbsp;pages</p>
+  </div>
+</aside>
   </div>
 </section>
 
