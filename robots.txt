@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://comprendrelapolitique.fr/sitemap.xml
+Sitemap: https://www.comprendrelapolitique.fr/sitemap.xml
